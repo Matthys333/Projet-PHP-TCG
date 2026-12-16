@@ -1,0 +1,978 @@
+/* =========================================================
+   Style du site : fond noir, halo bleu, grands titres,
+   boutons en forme de pilule et menu flottant en bas.
+   ========================================================= */
+
+/* ---------- Couleurs (thème sombre par défaut) ---------- */
+body {
+    --fond: #070709;
+    --bloc: #121215;
+    --bloc-2: #1b1b20;
+    --bord: rgba(255, 255, 255, 0.07);
+    --texte: #f4f4f6;
+    --texte-2: #8d8d98;
+    --bleu: #4c8bf5;
+    --bleu-clair: #8fb8ff;
+    --halo: rgba(40, 80, 160, 0.35);
+}
+
+/* Thème clair (cookie "theme") */
+body.theme-clair {
+    --fond: #eef0f5;
+    --bloc: #ffffff;
+    --bloc-2: #f1f3f8;
+    --bord: rgba(0, 0, 0, 0.08);
+    --texte: #14141a;
+    --texte-2: #5d5f6b;
+    --halo: rgba(76, 139, 245, 0.25);
+}
+
+body {
+    background: var(--fond);
+    color: var(--texte);
+    font-family: 'Fira Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 120px; /* place pour le menu du bas */
+    position: relative;
+}
+
+/* Halo bleu en haut de la page */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 520px;
+    background: radial-gradient(ellipse at 50% 0%, var(--halo), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+a {
+    color: var(--bleu-clair);
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+}
+
+/* ---------- Barre du haut ---------- */
+.barre-haut {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 28px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--texte);
+}
+
+.logo-rond {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 3px solid var(--texte);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.logo-texte {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logo-texte span {
+    color: var(--bleu);
+}
+
+.pilule {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 6px;
+}
+
+.liens-haut a {
+    color: var(--texte);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+}
+
+.liens-haut a:hover,
+.liens-haut a.actif {
+    background: var(--bloc-2);
+}
+
+.liens-haut a.lien-admin {
+    color: #f5c451;
+}
+
+.droite-haut form {
+    margin: 0;
+}
+
+.bouton-rond {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bloc-2);
+    color: var(--texte);
+    font-size: 1.1rem;
+}
+
+.solde {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bloc-2);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.piece {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff, var(--bleu-clair) 45%, var(--bleu));
+    box-shadow: 0 0 8px var(--bleu);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--bleu), #9b5cf6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.lien-discret {
+    color: var(--texte-2);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0 10px;
+    text-transform: uppercase;
+}
+
+.lien-discret:hover {
+    color: var(--texte);
+}
+
+/* ---------- Menu flottant en bas ---------- */
+.menu-bas {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 4px;
+    background: rgba(24, 24, 28, 0.92);
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 7px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.theme-clair .menu-bas {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.menu-bas a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 88px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--texte-2);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.menu-bas a:hover {
+    color: var(--texte);
+}
+
+.menu-bas a.actif {
+    background: var(--bloc-2);
+    color: var(--texte);
+}
+
+.menu-bas a.actif svg {
+    color: var(--bleu-clair);
+}
+
+/* ---------- Titres ---------- */
+.sur-titre {
+    color: var(--bleu-clair);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.grand-titre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 9vw, 6.2rem);
+    line-height: 0.95;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.grand-titre span {
+    background: linear-gradient(180deg, var(--bleu-clair), var(--bleu));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.titre-bloc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.intro {
+    color: var(--texte-2);
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin-bottom: 24px;
+}
+
+/* ---------- Boutons ---------- */
+.btn-blanc,
+.btn-sombre,
+.btn-bleu,
+.btn-rouge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-blanc:hover,
+.btn-sombre:hover,
+.btn-bleu:hover,
+.btn-rouge:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.btn-blanc {
+    background: var(--texte);
+    color: var(--fond);
+}
+
+.btn-sombre {
+    background: var(--bloc-2);
+    color: var(--texte);
+    border: 1px solid var(--bord);
+}
+
+.btn-bleu {
+    background: linear-gradient(135deg, #3b7cf0, #2563eb);
+    color: white;
+    box-shadow: 0 6px 24px rgba(59, 124, 240, 0.35);
+}
+
+.btn-rouge {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.btn-blanc:disabled,
+.btn-bleu:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.petit {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Onglets en pilule ---------- */
+.onglets {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 24px;
+}
+
+.onglets a {
+    padding: 9px 18px;
+    border-radius: 999px;
+    color: var(--texte-2);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.onglets a:hover {
+    color: var(--texte);
+}
+
+.onglets a.actif {
+    background: var(--bloc-2);
+    color: var(--texte);
+}
+
+/* Petites puces de filtre */
+.puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.puces a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    color: var(--texte-2);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.puces a.actif,
+.puces a:hover {
+    color: var(--texte);
+    border-color: var(--bleu);
+}
+
+/* ---------- Blocs (grandes cartes arrondies) ---------- */
+.bloc {
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 28px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.bloc-vide {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--texte-2);
+}
+
+.bloc-vide strong {
+    display: block;
+    color: var(--texte);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+/* Champ de recherche arrondi */
+.recherche {
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 12px 22px;
+    color: var(--texte);
+    width: 100%;
+}
+
+.recherche:focus {
+    outline: 2px solid var(--bleu);
+}
+
+/* Les champs Bootstrap prennent les couleurs du thème */
+.form-control,
+.form-select {
+    background-color: var(--bloc-2);
+    border-color: var(--bord);
+    color: var(--texte);
+    border-radius: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bloc-2);
+    color: var(--texte);
+}
+
+.card {
+    background: var(--bloc);
+    border-color: var(--bord);
+    border-radius: 22px;
+}
+
+.table {
+    --bs-table-bg: transparent;
+}
+
+.alert {
+    border-radius: 18px;
+}
+
+/* ---------- Étiquettes de rareté ---------- */
+.tag-rarete {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-style: italic;
+}
+
+/* Ordre du moins rare au plus rare */
+.r-vulgaris    { background: rgba(160, 165, 175, 0.18); color: #b4b8c2; } /* gris */
+.r-insolitus   { background: rgba(74, 222, 128, 0.15);  color: #4ade80; } /* vert */
+.r-rarus       { background: rgba(56, 189, 248, 0.16);  color: #5ccfff; } /* bleu ciel */
+.r-eximius     { background: rgba(167, 139, 250, 0.18); color: #b69bff; } /* violet */
+.r-legendarius { background: rgba(251, 191, 36, 0.18);  color: #fbbf24; } /* jaune */
+.r-mythicus    { background: rgba(248, 113, 113, 0.18); color: #ff8a8a; } /* rouge */
+.r-arcanus     { background: rgba(255, 255, 255, 0.92); color: #10131a; } /* blanc */
+
+/* En thème clair, on fonce un peu les couleurs pour qu'elles restent lisibles */
+.theme-clair .r-vulgaris    { color: #5b6170; }
+.theme-clair .r-insolitus   { color: #15803d; }
+.theme-clair .r-rarus       { color: #0284c7; }
+.theme-clair .r-eximius     { color: #7c3aed; }
+.theme-clair .r-legendarius { color: #a16207; }
+.theme-clair .r-mythicus    { color: #dc2626; }
+.theme-clair .r-arcanus     { background: #ffffff; color: #10131a; box-shadow: 0 0 0 1px #10131a33; }
+
+/* ---------- Cartes du jeu ---------- */
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 16px;
+}
+
+.tcg-carte {
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tcg-carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.tcg-carte img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.tcg-carte .infos {
+    padding: 10px 12px 12px;
+    flex-grow: 1;
+}
+
+.tcg-carte .nom {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: var(--texte);
+    line-height: 1.2;
+}
+
+.tcg-carte .actions {
+    padding: 0 12px 12px;
+}
+
+.tcg-carte .actions form {
+    margin: 0;
+}
+
+.tcg-carte .actions button {
+    width: 100%;
+}
+
+.quantite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+/* Carte non possédée : grisée */
+.tcg-carte.manquante img {
+    filter: grayscale(1) brightness(0.35);
+}
+
+/* Bordure lumineuse pour les cartes très rares */
+.tcg-carte.brille-legendarius { box-shadow: 0 0 0 2px #fbbf2466, 0 0 25px #fbbf2433; }
+.tcg-carte.brille-mythicus { box-shadow: 0 0 0 2px #ff8a8a66, 0 0 28px #ff8a8a44; }
+.tcg-carte.brille-arcanus { box-shadow: 0 0 0 2px #ffffffaa, 0 0 35px #ffffff66; }
+
+/* ---------- Booster dessiné en CSS ---------- */
+.booster {
+    width: 210px;
+    height: 300px;
+    margin: 0 auto;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(-12deg, rgba(255, 255, 255, 0.10) 0 18px, transparent 18px 40px),
+        linear-gradient(160deg, #2c3550, #0d1220);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 12px;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.booster:hover {
+    transform: rotate(-2deg) scale(1.03);
+}
+
+/* Petites dents en haut et en bas du paquet */
+.booster::before,
+.booster::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 6px, transparent 6px 12px);
+}
+
+.booster::before { top: 0; }
+.booster::after { bottom: 0; }
+
+.booster .marque {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    opacity: 0.7;
+    font-weight: 700;
+}
+
+.booster .nom-booster {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 2.6rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.booster .detail {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+/* Couleurs des différents boosters */
+.booster.or {
+    background:
+        repeating-linear-gradient(-12deg, rgba(255, 220, 120, 0.15) 0 18px, transparent 18px 40px),
+        linear-gradient(160deg, #6b4a12, #1d1305);
+}
+
+.booster.violet {
+    background:
+        repeating-linear-gradient(-12deg, rgba(200, 160, 255, 0.13) 0 18px, transparent 18px 40px),
+        linear-gradient(160deg, #3f2470, #120a22);
+}
+
+.booster.vert {
+    background:
+        repeating-linear-gradient(-12deg, rgba(120, 255, 170, 0.12) 0 18px, transparent 18px 40px),
+        linear-gradient(160deg, #14503a, #06180f);
+}
+
+.booster.petit-booster {
+    width: 150px;
+    height: 215px;
+    padding: 16px 8px;
+}
+
+.booster.petit-booster .nom-booster {
+    font-size: 1.8rem;
+}
+
+/* Bloc mis en avant (événement / booster premium) */
+.bloc-vedette {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.25), transparent 50%),
+        linear-gradient(135deg, #2a1f0a, #121215 70%);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.theme-clair .bloc-vedette {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.35), transparent 50%),
+        linear-gradient(135deg, #fff7e0, #ffffff 70%);
+}
+
+.texte-or {
+    color: #fbbf24;
+}
+
+.prix {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+/* ---------- Chiffres et barres ---------- */
+.gros-chiffre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.petit-label {
+    color: var(--texte-2);
+    font-size: 0.8rem;
+}
+
+.barre {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bloc-2);
+    overflow: hidden;
+    margin: 8px 0 4px;
+}
+
+.barre div {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--bleu), var(--bleu-clair));
+}
+
+.barre.jaune div {
+    background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+
+/* ---------- Listes (tirages, classement, échanges) ---------- */
+.ligne {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--bord);
+}
+
+.ligne:last-child {
+    border-bottom: none;
+}
+
+.ligne img {
+    width: 46px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.ligne .rang {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    width: 52px;
+    text-align: center;
+    color: var(--texte-2);
+}
+
+.ligne.moi {
+    background: rgba(76, 139, 245, 0.08);
+    border-radius: 14px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.podium-1 .rang { color: #fbbf24; }
+.podium-2 .rang { color: #cbd5e1; }
+.podium-3 .rang { color: #d97706; }
+
+.miniature {
+    width: 50px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ---------- Animation des cartes obtenues ---------- */
+.apparition {
+    animation: apparition 0.6s ease-out both;
+}
+
+.apparition:nth-child(2) { animation-delay: 0.25s; }
+.apparition:nth-child(3) { animation-delay: 0.5s; }
+.apparition:nth-child(4) { animation-delay: 0.75s; }
+.apparition:nth-child(5) { animation-delay: 1s; }
+
+@keyframes apparition {
+    from { opacity: 0; transform: scale(0.6) rotateY(90deg); }
+    to   { opacity: 1; transform: scale(1) rotateY(0); }
+}
+
+.carte-detail img {
+    max-height: 560px;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    text-align: center;
+    color: var(--texte-2);
+    font-size: 0.8rem;
+    padding: 40px 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 700px) {
+    .barre-haut {
+        padding: 14px;
+    }
+
+    .liens-haut {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .menu-bas a {
+        min-width: 52px;
+        padding: 7px 4px;
+        font-size: 0.65rem;
+    }
+}
+
+/* ---------- Réserve de boosters de l'accueil ---------- */
+.reserve {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.reserve span {
+    width: 34px;
+    height: 46px;
+    border-radius: 8px;
+    border: 2px dashed var(--bord);
+}
+
+.reserve span.plein {
+    border: none;
+    background: linear-gradient(160deg, #5aa2ff, #2563eb);
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+}
+
+/* ---------- Raretés montrées aux visiteurs (cartes cachées) ---------- */
+.grille-raretes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.carte-mystere {
+    background: var(--bloc);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.carte-mystere .dos {
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, #1b2233 0 14px, #161c2a 14px 28px);
+}
+
+.carte-mystere .dos span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.carte-mystere .infos {
+    padding: 10px 8px 12px;
+}
+
+.carte-mystere.brille-vulgaris  { box-shadow: 0 0 0 2px #b4b8c244; }
+.carte-mystere.brille-insolitus { box-shadow: 0 0 0 2px #4ade8055; }
+.carte-mystere.brille-rarus     { box-shadow: 0 0 0 2px #5ccfff55; }
+.carte-mystere.brille-eximius   { box-shadow: 0 0 0 2px #b69bff55; }
+.carte-mystere.brille-legendarius { box-shadow: 0 0 0 2px #fbbf2466, 0 0 25px #fbbf2433; }
+.carte-mystere.brille-mythicus  { box-shadow: 0 0 0 2px #ff8a8a66, 0 0 28px #ff8a8a44; }
+.carte-mystere.brille-arcanus   { box-shadow: 0 0 0 2px #ffffffaa, 0 0 35px #ffffff66; }
+
+/* En thème clair, une lueur blanche ne se voit pas : on entoure Arcanus de gris foncé */
+.theme-clair .tcg-carte.brille-arcanus,
+.theme-clair .carte-mystere.brille-arcanus { box-shadow: 0 0 0 2px #10131a55, 0 0 25px #10131a22; }
+
+/* ---------- Memory game ---------- */
+.plateau-memory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tuile {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+/* Les deux faces sont l'une sur l'autre ; on les fait tourner pour retourner la carte */
+.tuile .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: transform 0.4s;
+}
+
+.tuile .dos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, #1b2233 0 14px, #161c2a 14px 28px);
+    border: 1px solid var(--bord);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.tuile .recto {
+    transform: rotateY(180deg);
+}
+
+.tuile .recto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tuile.retournee .dos {
+    transform: rotateY(180deg);
+}
+
+.tuile.retournee .recto {
+    transform: rotateY(0deg);
+}
+
+.tuile.trouvee {
+    cursor: default;
+}
+
+.tuile.trouvee .recto {
+    outline: 3px solid #4ade80;
+    outline-offset: -3px;
+}
+
+.tuile .recto.brille-legendarius { box-shadow: 0 0 20px #fbbf2455; }
+.tuile .recto.brille-mythicus { box-shadow: 0 0 20px #ff8a8a55; }
+.tuile .recto.brille-arcanus { box-shadow: 0 0 25px #ffffff77; }
+
+/* ---------- Anti-malchance (accueil) ---------- */
+.barre.rouge div {
+    background: linear-gradient(90deg, #ef4444, #ff8a8a);
+}
+
+.pity > div > div {
+    min-width: 200px;
+}

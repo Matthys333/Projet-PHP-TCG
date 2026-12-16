@@ -1,0 +1,635 @@
+[
+ {
+  "nom": "Christian",
+  "description": "Un dictateur refoulé",
+  "rarete": "Mythicus",
+  "image": "Christian.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Daniel",
+  "description": "Un fantôme comme on en voit peu",
+  "rarete": "Legendarius",
+  "image": "Daniel.jpeg",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Dyclane",
+  "description": "14h de Genshin d'affilée",
+  "rarete": "Mythicus",
+  "image": "Dyclane.png",
+  "categories": [
+   "Promo L2",
+   "Gamer"
+  ]
+ },
+ {
+  "nom": "Emilton",
+  "description": "Le doyen d'Antimatter Dimension",
+  "rarete": "Insolitus",
+  "image": "Emilton.jpeg",
+  "categories": [
+   "Promo L2",
+   "Gamer"
+  ]
+ },
+ {
+  "nom": "Gabryel",
+  "description": "Utilise un clavier 60% acheté sur AliExpress",
+  "rarete": "Legendarius",
+  "image": "Gabryel.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Jean-Luc",
+  "description": "Plus besoin de le présenter",
+  "rarete": "Rarus",
+  "image": "Jean-Luc.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Jeremie",
+  "description": "Traître au jeu de la confiance",
+  "rarete": "Rarus",
+  "image": "Jeremie.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Jesus(Phileas)",
+  "description": "Un fils à papa",
+  "rarete": "Arcanus",
+  "image": "Jesus(Phileas).png",
+  "categories": [
+   "Promo L2",
+   "Cosplay / Montage"
+  ]
+ },
+ {
+  "nom": "Jorlui",
+  "description": "2500h sur Honkai Star rail",
+  "rarete": "Mythicus",
+  "image": "Jorlui.jpeg",
+  "categories": [
+   "Promo L2",
+   "Gamer"
+  ]
+ },
+ {
+  "nom": "Karl Marx",
+  "description": "Un génie incompris",
+  "rarete": "Vulgaris",
+  "image": "Karl Marx.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Matthys",
+  "description": "Ne sait pas faire de tractions",
+  "rarete": "Insolitus",
+  "image": "Matthys.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Meïla qui aura farm",
+  "description": "Que dire de plus...",
+  "rarete": "Arcanus",
+  "image": "Meïla qui aura farm.png",
+  "categories": [
+   "Promo L2",
+   "Cosplay / Montage"
+  ]
+ },
+ {
+  "nom": "Meïla",
+  "description": "Akuna matataKae",
+  "rarete": "Vulgaris",
+  "image": "Meïla.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Naruto(Daniel)",
+  "description": "Pas assez fluo",
+  "rarete": "Vulgaris",
+  "image": "Naruto(Daniel).jpeg",
+  "categories": [
+   "Promo L2",
+   "Cosplay / Montage"
+  ]
+ },
+ {
+  "nom": "Noisette(Phileas)",
+  "description": "Frère arrête avec ton chat",
+  "rarete": "Vulgaris",
+  "image": "Noisette(Phileas).png",
+  "categories": [
+   "Promo L2",
+   "Animaux"
+  ]
+ },
+ {
+  "nom": "Olivio",
+  "description": "65€ pour jouer à Wakfu",
+  "rarete": "Eximius",
+  "image": "Olivio.jpeg",
+  "categories": [
+   "Promo L2",
+   "Gamer"
+  ]
+ },
+ {
+  "nom": "Phileas",
+  "description": "Un Cat-pla... Ok je sors",
+  "rarete": "Rarus",
+  "image": "Phileas.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Pou",
+  "description": "Vous l'avez tué",
+  "rarete": "Vulgaris",
+  "image": "Pou.png",
+  "categories": [
+   "Promo L2",
+   "Animaux"
+  ]
+ },
+ {
+  "nom": "Steddy",
+  "description": "Pub pour Flexcible",
+  "rarete": "Eximius",
+  "image": "Steddy.jpeg",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Toujours_plus",
+  "description": "T'abuses avec ton chat là !",
+  "rarete": "Vulgaris",
+  "image": "Toujours_plus.png",
+  "categories": [
+   "Promo L2",
+   "Animaux"
+  ]
+ },
+ {
+  "nom": "Un beau couple",
+  "description": "Il ne savait pas encore...",
+  "rarete": "Insolitus",
+  "image": "Un beau couple.png",
+  "categories": [
+   "Promo L2",
+   "Cosplay / Montage"
+  ]
+ },
+ {
+  "nom": "Victor",
+  "description": "Toujours pas mort de crise cardiaque",
+  "rarete": "Rarus",
+  "image": "Victor.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Victor_2",
+  "description": "Tu veux que je te dises quoi ?",
+  "rarete": "Vulgaris",
+  "image": "Victor_2.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Victor_3",
+  "description": "Eh vsy tjrs dans l'abus",
+  "rarete": "Vulgaris",
+  "image": "Victor_3.png",
+  "categories": [
+   "Promo L2"
+  ]
+ },
+ {
+  "nom": "Beato",
+  "description": "Elle est pas commode",
+  "rarete": "Rarus",
+  "image": "Beato.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Dalleux",
+  "description": "Le Loli-mancer",
+  "rarete": "Insolitus",
+  "image": "Dalleux.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Dieu",
+  "description": "Distingue le sucre du sel",
+  "rarete": "Vulgaris",
+  "image": "Dieu.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Drama Queen",
+  "description": "Triste vien en vrai",
+  "rarete": "Vulgaris",
+  "image": "Drama_queen.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Ei",
+  "description": "Ne sait pas faire à manger",
+  "rarete": "Vulgaris",
+  "image": "Ei.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Inutile",
+  "description": "Un potentiel raté",
+  "rarete": "Vulgaris",
+  "image": "Inutile.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "La Goat",
+  "description": "Rem Supremacy",
+  "rarete": "Rarus",
+  "image": "La_Goat.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Loli Oubliable",
+  "description": "Maîtrise les feuillages et... c'est tout",
+  "rarete": "Vulgaris",
+  "image": "Loli_oubliable.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Mavuika La Blanche",
+  "description": "Pour une déesse Egyptienne... Elle est bien blanche",
+  "rarete": "Rarus",
+  "image": "Mavuika_la_blanche.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Twink Boy",
+  "description": "Homme ou femme, à vous de choisir",
+  "rarete": "Vulgaris",
+  "image": "Twink_boy.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Zhongli",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Zhongli.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Rem Est Meilleure",
+  "description": "En 2 saisons, elle n'a rien fait",
+  "rarete": "Eximius",
+  "image": "Rem_est_meilleure.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Epstein",
+  "description": "Il appréciait la pizza",
+  "rarete": "Mythicus",
+  "image": "Epstein.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Liborius",
+  "description": "Que dire, que faire",
+  "rarete": "Insolitus",
+  "image": "Liborius.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Manipulation",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Manipulation.jpg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Aion Aha",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Aion Aha.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Aion Aha (Reine Du Rire)",
+  "description": "",
+  "rarete": "Rarus",
+  "image": "Aion Aha (Reine du Rire).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Benimaru(GéNerale Espion)",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Benimaru(Génerale Espion).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Castorice",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Castorice.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Celdra(Dragon Mythique)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Celdra(Dragon Mythique).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Diablo(Incarnation Des Enfer)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Diablo(incarnation  Des Enfer).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Hakuro(Oni Maitre Epeiste)",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Hakuro(Oni Maitre Epeiste).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Blanc(Reine Du Bal)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Blanc(Reine du Bal).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Himeko Nova",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Himeko Nova.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Hinata Sakaguchi (Epeiste Fatale)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Hinata  Sakaguchi (Epeiste Fatale).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Hinata Sakaguchi (Revetement Sacré)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Hinata Sakaguchi (Revetement Sacré).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Jaune(Esprit Demoniaque)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Jaune(Esprit Demoniaque).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Leon Cromwell(Sabre De Platine)",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Leon Cromwell(Sabre de Platine).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Limule Tempest(Chevalier Jumeaux Malefique)",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Limule Tempest(Chevalier Jumeaux Malefique).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Limule Tempest(Chevalier Jumeaux)",
+  "description": "",
+  "rarete": "Rarus",
+  "image": "Limule Tempest(Chevalier Jumeaux).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Limule Tempeste(Veritable Roi Demon)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Limule Tempeste(Veritable Roi Demon).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Luciole",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Luciole.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "March",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "March.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Millim Nava(Princesse Puissante)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Millim Nava(Princesse Puissante).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Phainon",
+  "description": "",
+  "rarete": "Mythicus",
+  "image": "Phainon.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Ruan Mei",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Ruan Mei.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "Shion(Ogre De L'éTé)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Shion(Ogre de l'été).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Shizue Izawa(Cadeau De Noel)",
+  "description": "",
+  "rarete": "Insolitus",
+  "image": "Shizue Izawa(Cadeau de Noel).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Shizue Izawa(Incarnation Flamboyante)",
+  "description": "",
+  "rarete": "Rarus",
+  "image": "Shizue Izawa(Incarnation Flamboyante).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Shuna(Ogre Rose Celeste)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Shuna(Ogre Rose Celeste).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Silver Wolf",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Silver Wolf.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ },
+ {
+  "nom": "SôEi(Oni Ombre VéLoce)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Sôei(Oni ombre Véloce).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Yomu",
+  "description": "",
+  "rarete": "Rarus",
+  "image": "Yomu.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo"
+  ]
+ }
+]

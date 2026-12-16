@@ -1,0 +1,46 @@
+# Lancer tout le projet : docker compose up -d
+# Puis ouvrir http://localhost:8080/install.php (une seule fois), puis http://localhost:8080
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: tcg
+      DB_PASS: tcg_mdp
+      DB_NAME: tcg_l2
+      SMTP_HOST: mail
+      SMTP_PORT: 1025
+    depends_on:
+      - db
+      - mail
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_mdp
+      MYSQL_DATABASE: tcg_l2
+      MYSQL_USER: tcg
+      MYSQL_PASSWORD: tcg_mdp
+    volumes:
+      - donnees_mysql:/var/lib/mysql
+
+  # Faux serveur mail pour le développement : les mails sont visibles sur http://localhost:8025
+  mail:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+
+  # phpMyAdmin pour voir la base : http://localhost:8081
+  phpmyadmin:
+    image: phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  donnees_mysql:

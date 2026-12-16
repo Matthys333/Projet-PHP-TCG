@@ -1,0 +1,5 @@
+# Fichiers de l'éditeur / du système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
