@@ -42,25 +42,139 @@ data/cartes.json     cartes importées par install.php
 Dockerfile, docker-compose.yml
 ```
 
-## Installation avec WAMP (Windows)
+## Lancer le projet sur sa machine
 
-1. Copier le dossier dans `C:/wamp64/www/tcg-php`
-2. Vérifier `config.php` (par défaut : utilisateur `root`, mot de passe vide, port 3306 ; mettre 3307 si votre MySQL WAMP est sur ce port)
-3. Ouvrir `http://localhost/tcg-php/install.php` et créer le compte administrateur
-4. Ouvrir `http://localhost/tcg-php/`
+Deux méthodes au choix :
 
-Pour les mails, il faut un serveur SMTP : par exemple [Mailpit](https://mailpit.axllent.org/) en local (port 1025),
-ou un vrai compte (ex : Gmail avec un mot de passe d'application : `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_TLS=oui`).
+- **Méthode 1 : Docker** (recommandée) : les mêmes commandes sur Linux et sur Windows, et tout est déjà configuré (PHP, MySQL, serveur de mails, phpMyAdmin).
+- **Méthode 2 : sans Docker** : avec WAMP ou XAMPP sur Windows, avec PHP et MariaDB installés à la main sur Linux.
 
-## Installation avec Docker
+Dans les deux cas, il faut d'abord **récupérer le code**.
+
+### Étape 0 : récupérer le code
+
+Installer Git si besoin :
+
+- **Linux** (Ubuntu / Debian) : `sudo apt install git`
+- **Windows** : télécharger et installer [Git for Windows](https://git-scm.com/download/win) (garder les options par défaut), puis ouvrir **Git Bash** ou **PowerShell**
+
+Puis cloner le dépôt :
+
+```bash
+git clone https://github.com/Matthys333/Projet-PHP-TCG.git
+cd Projet-PHP-TCG
+```
+
+Sans Git, on peut aussi télécharger le ZIP depuis GitHub (bouton vert **Code** puis **Download ZIP**) et le décompresser.
+
+---
+
+### Méthode 1 : avec Docker (Linux et Windows)
+
+#### 1. Installer Docker
+
+- **Windows 10 / 11** : installer [Docker Desktop](https://www.docker.com/products/docker-desktop/) (garder l'option « WSL 2 » cochée), redémarrer le PC si demandé, puis **lancer Docker Desktop** et attendre qu'il indique « Engine running ».
+- **Linux** (Ubuntu / Debian) :
+
+  ```bash
+  sudo apt update
+  sudo apt install docker.io docker-compose-v2
+  sudo usermod -aG docker $USER
+  ```
+
+  Se déconnecter puis se reconnecter de sa session (pour pouvoir utiliser `docker` sans `sudo`).
+  Si le paquet `docker-compose-v2` n'existe pas sur votre version, suivre la [documentation officielle de Docker](https://docs.docker.com/engine/install/).
+
+Vérifier que tout marche : `docker compose version` doit afficher un numéro de version.
+
+#### 2. Démarrer le site
+
+Dans le dossier `Projet-PHP-TCG` (terminal sur Linux, PowerShell ou Git Bash sur Windows) :
 
 ```bash
 docker compose up -d --build
 ```
 
-- Site : http://localhost:8080 (aller d'abord sur http://localhost:8080/install.php)
-- Mails reçus (Mailpit) : http://localhost:8025
-- phpMyAdmin : http://localhost:8081
+La première fois, Docker télécharge les images (quelques minutes). Attendre ensuite **30 secondes** que MySQL finisse de démarrer.
+
+#### 3. Installer la base de données (une seule fois)
+
+1. Ouvrir **http://localhost:8080/install.php**
+2. La page crée la base, les tables et importe les 67 cartes
+3. Remplir le formulaire pour créer le **compte administrateur** (pseudo, email, mot de passe de 8 caractères minimum)
+
+Si la page affiche « Impossible de se connecter à MySQL », MySQL n'a pas fini de démarrer : attendre un peu et recharger la page.
+
+#### 4. Jouer
+
+| Adresse | Contenu |
+|---|---|
+| http://localhost:8080 | le site |
+| http://localhost:8025 | Mailpit : les mails envoyés par le site (inscription, suppression de compte) |
+| http://localhost:8081 | phpMyAdmin (utilisateur `tcg`, mot de passe `tcg_mdp`) |
+
+#### Commandes utiles
+
+| Commande | Effet |
+|---|---|
+| `docker compose stop` | arrête le site (les comptes et les cartes sont gardés) |
+| `docker compose up -d` | relance le site |
+| `docker compose up -d --build` | relance le site **après une modification du code** (obligatoire, sinon l'ancienne version reste affichée) |
+| `docker compose down -v` | ⚠ supprime tout, base de données comprise (il faudra relancer `install.php`) |
+
+Si un port est déjà utilisé (erreur `port is already allocated`), changer le premier nombre dans `docker-compose.yml`, par exemple `"8090:80"` au lieu de `"8080:80"`, puis utiliser http://localhost:8090.
+
+---
+
+### Méthode 2 : sans Docker
+
+#### Windows avec WAMP (ou XAMPP)
+
+1. Installer [WampServer](https://www.wampserver.com/) (ou [XAMPP](https://www.apachefriends.org/)), puis le lancer : l'icône WAMP doit devenir **verte** (pour XAMPP : démarrer **Apache** et **MySQL** dans le panneau).
+2. Placer le dossier du projet dans :
+   - WAMP : `C:\wamp64\www\Projet-PHP-TCG`
+   - XAMPP : `C:\xampp\htdocs\Projet-PHP-TCG`
+3. Vérifier `config.php` : par défaut le site se connecte à MySQL avec l'utilisateur `root`, **sans mot de passe**, sur le port `3306`, ce qui correspond à WAMP et XAMPP. Si votre MySQL utilise un autre port (par exemple `3307` pour MariaDB dans WAMP), changer `'3306'` dans la ligne `DB_PORT` de `config.php`.
+4. Ouvrir **http://localhost/Projet-PHP-TCG/install.php** et créer le compte administrateur.
+5. Ouvrir **http://localhost/Projet-PHP-TCG/** et jouer.
+
+#### Linux (Ubuntu / Debian) avec PHP et MariaDB
+
+1. Installer PHP, l'extension MySQL et MariaDB :
+
+   ```bash
+   sudo apt update
+   sudo apt install php-cli php-mysql mariadb-server
+   ```
+
+2. Créer un utilisateur MySQL pour le site (sur Ubuntu, `root` ne peut pas se connecter depuis PHP sans mot de passe) :
+
+   ```bash
+   sudo mysql -e "CREATE USER 'tcg'@'localhost' IDENTIFIED BY 'tcg_mdp'; GRANT ALL PRIVILEGES ON tcg_l2.* TO 'tcg'@'localhost';"
+   ```
+
+3. Dans le dossier `Projet-PHP-TCG`, lancer le serveur web intégré de PHP en lui donnant l'utilisateur créé :
+
+   ```bash
+   DB_USER=tcg DB_PASS=tcg_mdp php -S localhost:8000
+   ```
+
+   Laisser ce terminal ouvert pendant qu'on utilise le site (Ctrl+C pour l'arrêter).
+4. Ouvrir **http://localhost:8000/install.php** et créer le compte administrateur.
+5. Ouvrir **http://localhost:8000** et jouer.
+
+#### Les mails sans Docker
+
+Le site fonctionne sans serveur de mails (l'inscription marche, seul le mail de bienvenue n'est pas envoyé). Pour recevoir les mails :
+
+- en local, installer et lancer [Mailpit](https://mailpit.axllent.org/) : il écoute sur le port 1025 (déjà la valeur par défaut de `config.php`) et affiche les mails sur http://localhost:8025 ;
+- ou utiliser un vrai compte, par exemple Gmail avec un mot de passe d'application : dans `config.php`, mettre `SMTP_HOST` à `smtp.gmail.com`, `SMTP_PORT` à `587`, `SMTP_TLS` à `oui`, et remplir `SMTP_USER` / `SMTP_PASS` (ne pas envoyer ces identifiants sur GitHub).
+
+---
+
+### Se connecter à l'administration
+
+Se connecter sur le site avec le compte administrateur créé dans `install.php` : un lien **Admin** apparaît dans le menu du haut (gestion des cartes, des catégories et des utilisateurs).
 
 ## Sécurité
 
