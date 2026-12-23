@@ -212,7 +212,7 @@ Pour chaque univers, il récupère les 15 personnages les plus populaires, tél�
 
 La liste des univers, le nombre de cartes par univers et l'échelle des raretés se règlent en haut du script. Les wikis Fandom refusent parfois les téléchargements trop rapides : le script réessaie, et s'il manque encore des images il suffit de le relancer, il n'ajoute que les cartes manquantes.
 
-Ensuite, pour mettre les nouvelles cartes dans la base : ouvrir à nouveau **install.php**. Il ajoute les cartes de `data/cartes.json` qui ne sont pas encore dans la base, sans toucher aux comptes ni aux collections. Avec Docker, reconstruire d'abord le site (`docker compose up -d --build`) pour que les nouvelles images soient copiées.
+Ensuite, pour mettre les nouvelles cartes dans la base : ouvrir à nouveau **install.php**. Il ajoute les cartes de `data/cartes.json` qui ne sont pas encore dans la base, sans toucher aux comptes ni aux collections. Avec Docker, pas besoin de reconstruire : le dossier `images/cartes` est partagé entre la machine et le conteneur (les images envoyées depuis l'administration y sont donc aussi enregistrées, et ne disparaissent plus à la reconstruction).
 
 Les noms et descriptions sont créés automatiquement (par exemple « Personnage principal de One Piece ») : on peut les modifier dans `data/cartes.json` avant l'import, ou dans l'administration après.
 

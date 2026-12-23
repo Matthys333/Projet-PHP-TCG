@@ -42,10 +42,11 @@ $menu_bas = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titre) ?> - <?= e(NOM_SITE) ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?= $racine ?>images/logo.svg">
     <!-- Bootstrap (librairie CSS uniquement, pas le JavaScript) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <!-- Polices Google Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Fira+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Fira+Sans:wght@400;500;600;700&display=swap">
     <!-- ?v=... change quand style.css est modifié : le navigateur recharge alors le fichier au lieu de garder l'ancien -->
     <link rel="stylesheet" href="<?= $racine ?>css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
@@ -53,7 +54,7 @@ $menu_bas = [
 
 <header class="barre-haut">
     <a class="logo" href="<?= $racine ?>index.php" title="Accueil">
-        <span class="logo-rond">L2</span>
+        <img class="logo-image" src="<?= $racine ?>images/logo.svg" alt="" width="48" height="48">
         <span class="logo-texte">TCG <span>L2 Info</span></span>
     </a>
 

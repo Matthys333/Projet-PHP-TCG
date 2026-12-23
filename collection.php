@@ -182,13 +182,7 @@ require 'includes/header.php';
             <?php if ($carte['quantite'] > 0): ?>
                 <span class="quantite">x<?= $carte['quantite'] ?></span>
             <?php endif; ?>
-            <a href="carte.php?id=<?= $carte['id'] ?>">
-                <img src="images/cartes/<?= e($carte['image']) ?>" alt="<?= e($carte['nom']) ?>" loading="lazy">
-            </a>
-            <div class="infos">
-                <div class="nom"><?= $carte['quantite'] == 0 ? '???' : e($carte['nom']) ?></div>
-                <?= badge_rarete($carte['rarete']) ?>
-            </div>
+            <?= face_carte($carte, 'carte.php?id=' . $carte['id'], $carte['quantite'] == 0) ?>
             <?php if ($carte['quantite'] >= 2): ?>
                 <div class="actions">
                     <form method="post">

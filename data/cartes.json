@@ -2602,5 +2602,114 @@
   "categories": [
    "Wakfu"
   ]
+ },
+ {
+  "nom": "Blaze the Cat",
+  "description": "Personnage de Sonic",
+  "rarete": "Insolitus",
+  "image": "sonic-blaze-the-cat.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Albis",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Albis.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Blanc",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Blanc.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Elmecia",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Elmecia.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Elmecia (Incarnation Océan)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Elmecia (Incarnation Ocean).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Shizue Izawa",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Shizue Izawa.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Shuna",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Shuna.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Trya",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Trya.jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Velzarde(Charmante Dragon Platine)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Velzarde(Charmante Dragon Platine).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Velzarde (Majestueuse Dragon)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Velzarde (Majestueuse Dragon).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
+ },
+ {
+  "nom": "Velzarde (Reine des glaces)",
+  "description": "",
+  "rarete": "Vulgaris",
+  "image": "Velzarde (Reine des glaces).jpeg",
+  "categories": [
+   "Anime / Jeu vidéo",
+   "Tensura"
+  ]
  }
 ]

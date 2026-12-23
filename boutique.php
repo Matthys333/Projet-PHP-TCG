@@ -195,11 +195,7 @@ require 'includes/header.php';
             <?php $prix = prix_carte_du_jour($carte['rarete']); ?>
             <div class="tcg-carte brille-<?= e(strtolower($carte['rarete'])) ?>">
                 <span class="quantite">x<?= quantite_possedee($db, $_SESSION['user_id'], $carte['id']) ?></span>
-                <a href="carte.php?id=<?= $carte['id'] ?>"><img src="images/cartes/<?= e($carte['image']) ?>" alt="<?= e($carte['nom']) ?>"></a>
-                <div class="infos">
-                    <div class="nom"><?= e($carte['nom']) ?></div>
-                    <?= badge_rarete($carte['rarete']) ?>
-                </div>
+                <?= face_carte($carte, 'carte.php?id=' . $carte['id']) ?>
                 <div class="actions">
                     <form method="post">
                         <input type="hidden" name="action" value="carte_du_jour">

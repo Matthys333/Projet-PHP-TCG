@@ -80,17 +80,15 @@ a {
     color: var(--texte);
 }
 
-.logo-rond {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 3px solid var(--texte);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.2rem;
+.logo-image {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.logo:hover .logo-image {
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .logo-texte {
@@ -513,43 +511,14 @@ a {
 }
 
 .tcg-carte {
-    background: var(--bloc);
-    border: 1px solid var(--bord);
-    border-radius: 18px;
-    overflow: hidden;
     position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
     display: flex;
     flex-direction: column;
-}
-
-.tcg-carte:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-
-.tcg-carte img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    display: block;
+    gap: 8px;
 }
 
 .tcg-carte .infos {
-    padding: 10px 12px 12px;
-    flex-grow: 1;
-}
-
-.tcg-carte .nom {
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 5px;
-    color: var(--texte);
-    line-height: 1.2;
-}
-
-.tcg-carte .actions {
-    padding: 0 12px 12px;
+    padding: 0 4px;
 }
 
 .tcg-carte .actions form {
@@ -560,27 +529,228 @@ a {
     width: 100%;
 }
 
+/* Nombre d'exemplaires, posé en haut à droite de la carte */
 .quantite {
     position: absolute;
     top: 8px;
     right: 8px;
-    background: rgba(0, 0, 0, 0.75);
-    color: white;
+    z-index: 3;
+    background: rgba(5, 5, 8, 0.8);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
-    padding: 2px 10px;
-    font-weight: 800;
-    font-size: 0.85rem;
+    padding: 1px 9px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
 }
 
-/* Carte non possédée : grisée */
-.tcg-carte.manquante img {
-    filter: grayscale(1) brightness(0.35);
+/* ---------- Face des cartes (style carte à collectionner) ---------- */
+/* Chaque rareté a 3 couleurs : --c1/--c2 (dégradé du code), --lueur (contour lumineux) */
+.carte-face {
+    --c1: #ffffff;
+    --c2: #9ca3af;
+    --lueur: rgba(255, 255, 255, 0.25);
+    --holo: 0;
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    display: block;
+    aspect-ratio: 63 / 88;
+    border-radius: 4.6% / 3.3%;
+    overflow: hidden;
+    background: #0a0b10;
+    container-type: inline-size;
+    text-decoration: none;
+    color: #fff;
+    transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.25s ease-out, box-shadow 0.25s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
 
-/* Bordure lumineuse pour les cartes très rares */
-.tcg-carte.brille-legendarius { box-shadow: 0 0 0 2px #fbbf2466, 0 0 25px #fbbf2433; }
-.tcg-carte.brille-mythicus { box-shadow: 0 0 0 2px #ff8a8a66, 0 0 28px #ff8a8a44; }
-.tcg-carte.brille-arcanus { box-shadow: 0 0 0 2px #ffffffaa, 0 0 35px #ffffff66; }
+.carte-face:hover {
+    color: #fff;
+    transition: transform 0.08s linear, box-shadow 0.25s;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 22px var(--lueur);
+}
+
+/* Contour lumineux intérieur, de la couleur de la rareté */
+.carte-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 6px 1px var(--lueur);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.carte-face img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Assombrit le haut et le bas pour que le texte reste lisible */
+.carte-ombre {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(5, 5, 5, 0) 52%, rgba(5, 5, 5, 0.8) 80%, rgba(5, 5, 5, 0.97) 100%),
+        linear-gradient(rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0) 26%);
+}
+
+/* Reflet holographique (plus fort sur les cartes rares) */
+.carte-holo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, #ffffff 40%, #e9e6ff 47%, #dff7ff 54%, #fff3e0 61%, transparent 70%);
+    background-size: 260% 260%;
+    background-position: var(--mx) var(--my);
+    mix-blend-mode: overlay;
+    opacity: var(--holo);
+    transition: opacity 0.3s;
+}
+
+/* Tache de lumière qui suit la souris */
+.carte-reflet {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 30%, transparent 55%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.carte-face:hover .carte-reflet {
+    opacity: 1;
+}
+
+.carte-face:hover .carte-holo {
+    opacity: calc(var(--holo) + 0.15);
+}
+
+/* Rareté en haut à gauche */
+.carte-haut {
+    position: absolute;
+    top: 4.6cqw;
+    left: 5.6cqw;
+    display: flex;
+    flex-direction: column;
+    z-index: 4;
+}
+
+.carte-code {
+    font-family: 'Chakra Petch', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14cqw;
+    line-height: 0.86;
+    letter-spacing: -0.42cqw;
+    background: linear-gradient(160deg, #ffffff 0%, var(--c1) 35%, var(--c2) 65%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.carte-rarete {
+    margin-top: 1.6cqw;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 600;
+    font-size: 3.5cqw;
+    letter-spacing: 1.1cqw;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Nom en bas */
+.carte-bas {
+    position: absolute;
+    left: 6cqw;
+    right: 6cqw;
+    bottom: 6.4cqw;
+    z-index: 4;
+}
+
+.carte-etiquette {
+    display: block;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 3.9cqw;
+    letter-spacing: 0.6cqw;
+    text-transform: uppercase;
+    margin-bottom: 1cqw;
+}
+
+.carte-nom {
+    display: block;
+    font-family: 'Chakra Petch', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 8.6cqw;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    overflow-wrap: anywhere;
+}
+
+.carte-trait {
+    display: block;
+    width: 30%;
+    height: 0.9cqw;
+    min-height: 1px;
+    margin-top: 3cqw;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--c2), #ffffff, transparent);
+}
+
+/* Couleurs par rareté */
+.rarete-vulgaris    { --c1: #e4e4e7; --c2: #71717a; --lueur: rgba(180, 184, 194, 0.35); }
+.rarete-insolitus   { --c1: #bbf7d0; --c2: #22c55e; --lueur: rgba(74, 222, 128, 0.45); }
+.rarete-rarus       { --c1: #bae6fd; --c2: #0ea5e9; --lueur: rgba(56, 189, 248, 0.5); --holo: 0.1; }
+.rarete-eximius     { --c1: #ddd6fe; --c2: #8b5cf6; --lueur: rgba(167, 139, 250, 0.55); --holo: 0.18; }
+.rarete-legendarius { --c1: #fef08a; --c2: #f59e0b; --lueur: rgba(251, 191, 36, 0.6); --holo: 0.25; }
+.rarete-mythicus    { --c1: #fecaca; --c2: #ef4444; --lueur: rgba(248, 113, 113, 0.65); --holo: 0.3; }
+.rarete-arcanus     { --c1: #9ff3ff; --c2: #ffb3e3; --lueur: rgba(255, 255, 255, 0.75); --holo: 0.4; }
+
+/* Arcanus : code irisé et petites paillettes */
+.rarete-arcanus .carte-code {
+    background: linear-gradient(120deg, #ffffff 0%, #9ff3ff 30%, #ffb3e3 62%, #fff3b0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.rarete-mythicus .carte-holo::after,
+.rarete-arcanus .carte-holo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0.9) 0.25cqw, transparent 0.4cqw) 0 0 / 9cqw 9cqw,
+        radial-gradient(circle, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0.6) 0.18cqw, transparent 0.32cqw) 4cqw 5cqw / 6.5cqw 6.5cqw;
+}
+
+/* Carte pas encore possédée */
+.carte-face.cachee img {
+    filter: grayscale(1) brightness(0.3);
+}
+
+.carte-face.cachee .carte-holo {
+    display: none;
+}
+
+/* Grande carte de la page détail */
+.carte-grande {
+    max-width: 340px;
+    margin: 0 auto;
+}
 
 /* ---------- Booster dessiné en CSS ---------- */
 .booster {
@@ -893,7 +1063,7 @@ a {
 .carte-mystere.brille-arcanus   { box-shadow: 0 0 0 2px #ffffffaa, 0 0 35px #ffffff66; }
 
 /* En thème clair, une lueur blanche ne se voit pas : on entoure Arcanus de gris foncé */
-.theme-clair .tcg-carte.brille-arcanus,
+.theme-clair .carte-face.rarete-arcanus,
 .theme-clair .carte-mystere.brille-arcanus { box-shadow: 0 0 0 2px #10131a55, 0 0 25px #10131a22; }
 
 /* ---------- Memory game ---------- */

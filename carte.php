@@ -51,7 +51,7 @@ require 'includes/header.php';
 
 <div class="bloc"><div class="row carte-detail g-4 align-items-center">
     <div class="col-md-5 text-center">
-        <img src="images/cartes/<?= e($carte['image']) ?>" class="img-fluid shadow" alt="<?= e($carte['nom']) ?>">
+        <div class="carte-grande"><?= face_carte($carte) ?></div>
     </div>
     <div class="col-md-7">
         <p class="sur-titre">Carte n°<?= $carte['id'] ?></p>

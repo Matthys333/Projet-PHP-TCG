@@ -13,16 +13,7 @@ if (isset($cartes_obtenues) && count($cartes_obtenues) > 0):
     <div class="grille-cartes" style="max-width: 1000px; margin: 0 auto;">
         <?php foreach ($cartes_obtenues as $carte): ?>
             <div class="tcg-carte apparition brille-<?= e(strtolower($carte['rarete'])) ?>">
-                <a href="carte.php?id=<?= $carte['id'] ?>">
-                    <img src="images/cartes/<?= e($carte['image']) ?>" alt="<?= e($carte['nom']) ?>">
-                </a>
-                <div class="infos">
-                    <div class="nom"><?= e($carte['nom']) ?></div>
-                    <?= badge_rarete($carte['rarete']) ?>
-                    <?php if (!empty($carte['pity'])): ?>
-                        <div class="petit-label mt-1">🍀 Anti-malchance</div>
-                    <?php endif; ?>
-                </div>
+                <?= face_carte($carte, 'carte.php?id=' . $carte['id'], false, !empty($carte['pity']) ? '🍀 Anti-malchance' : '') ?>
             </div>
         <?php endforeach; ?>
     </div>

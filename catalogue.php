@@ -89,13 +89,7 @@ require 'includes/header.php';
 <div class="grille-cartes">
     <?php foreach ($cartes as $carte): ?>
         <div class="tcg-carte brille-<?= e(strtolower($carte['rarete'])) ?>">
-            <a href="carte.php?id=<?= $carte['id'] ?>">
-                <img src="images/cartes/<?= e($carte['image']) ?>" alt="<?= e($carte['nom']) ?>" loading="lazy">
-            </a>
-            <div class="infos">
-                <div class="nom"><?= e($carte['nom']) ?></div>
-                <?= badge_rarete($carte['rarete']) ?>
-            </div>
+            <?= face_carte($carte, 'carte.php?id=' . $carte['id']) ?>
             <div class="actions">
                 <form method="post" action="favoris.php">
                     <input type="hidden" name="carte_id" value="<?= $carte['id'] ?>">

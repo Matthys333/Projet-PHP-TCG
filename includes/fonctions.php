@@ -68,6 +68,44 @@ function badge_rarete($rarete)
     return '<span class="tag-rarete ' . e($classe) . '">' . e($rarete) . '</span>';
 }
 
+// Code court de chaque rareté, écrit en grand en haut à gauche des cartes
+function code_rarete($rarete)
+{
+    $codes = [
+        'Vulgaris' => 'VUL',
+        'Insolitus' => 'INS',
+        'Rarus' => 'RAR',
+        'Eximius' => 'EXI',
+        'Legendarius' => 'LEG',
+        'Mythicus' => 'MYT',
+        'Arcanus' => 'ARC',
+    ];
+    return isset($codes[$rarete]) ? $codes[$rarete] : '?';
+}
+
+// Face d'une carte (image, rareté en haut, nom en bas, reflets holographiques).
+// $lien      : adresse ouverte au clic ('' = pas de lien)
+// $cachee    : carte pas encore possédée (image grisée, nom remplacé par ???)
+// $etiquette : petite ligne au-dessus du nom (par exemple "Anti-malchance")
+function face_carte($carte, $lien = '', $cachee = false, $etiquette = '')
+{
+    $balise = $lien !== '' ? 'a' : 'div';
+    $classes = 'carte-face rarete-' . strtolower($carte['rarete']) . ($cachee ? ' cachee' : '');
+
+    $html = '<' . $balise . ' class="' . e($classes) . '"' . ($lien !== '' ? ' href="' . e($lien) . '"' : '') . '>';
+    $html .= '<img src="images/cartes/' . e($carte['image']) . '" alt="' . e($cachee ? 'Carte inconnue' : $carte['nom']) . '" loading="lazy">';
+    $html .= '<span class="carte-ombre"></span><span class="carte-holo"></span><span class="carte-reflet"></span>';
+    $html .= '<span class="carte-haut"><span class="carte-code">' . e(code_rarete($carte['rarete'])) . '</span>';
+    $html .= '<span class="carte-rarete">' . e($carte['rarete']) . '</span></span>';
+    $html .= '<span class="carte-bas">';
+    if ($etiquette !== '') {
+        $html .= '<span class="carte-etiquette">' . e($etiquette) . '</span>';
+    }
+    $html .= '<span class="carte-nom">' . e($cachee ? '???' : $carte['nom']) . '</span><span class="carte-trait"></span></span>';
+    $html .= '</' . $balise . '>';
+    return $html;
+}
+
 // Points rapportés au classement par chaque carte DIFFÉRENTE, selon sa rareté
 function points_rarete()
 {

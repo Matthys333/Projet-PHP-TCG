@@ -210,11 +210,9 @@ require 'includes/header.php';
     <div class="grille-cartes">
         <?php foreach ($ventes as $vente): ?>
             <div class="tcg-carte brille-<?= e(strtolower($vente['rarete'])) ?>">
-                <a href="carte.php?id=<?= $vente['carte_id'] ?>"><img src="images/cartes/<?= e($vente['image']) ?>" alt="<?= e($vente['nom']) ?>" loading="lazy"></a>
+                <?= face_carte($vente, 'carte.php?id=' . $vente['carte_id']) ?>
                 <div class="infos">
-                    <div class="nom"><?= e($vente['nom']) ?></div>
-                    <?= badge_rarete($vente['rarete']) ?>
-                    <div class="petit-label mt-1">par <?= e($vente['pseudo']) ?> · <?= il_y_a($vente['date_vente']) ?></div>
+                    <div class="petit-label">par <?= e($vente['pseudo']) ?> · <?= il_y_a($vente['date_vente']) ?></div>
                 </div>
                 <div class="actions">
                     <form method="post">
@@ -243,11 +241,7 @@ require 'includes/header.php';
         <?php foreach ($mes_cartes as $carte): ?>
             <div class="tcg-carte brille-<?= e(strtolower($carte['rarete'])) ?>">
                 <span class="quantite">x<?= $carte['quantite'] ?></span>
-                <img src="images/cartes/<?= e($carte['image']) ?>" alt="<?= e($carte['nom']) ?>" loading="lazy">
-                <div class="infos">
-                    <div class="nom"><?= e($carte['nom']) ?></div>
-                    <?= badge_rarete($carte['rarete']) ?>
-                </div>
+                <?= face_carte($carte) ?>
                 <div class="actions">
                     <form method="post" class="d-flex gap-1">
                         <input type="hidden" name="action" value="vendre">
