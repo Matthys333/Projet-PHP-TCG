@@ -74,7 +74,8 @@ $progression = mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
 
 // Liste des cartes : toutes (avec quantité 0 si manquante) ou seulement celles possédées
 $sql = 'SELECT DISTINCT cartes.*, COALESCE(collection.quantite, 0) AS quantite,
-        (collection.quantite IS NULL) AS manque
+        (collection.quantite IS NULL) AS manque,
+        FIELD(cartes.rarete, "Arcanus", "Mythicus", "Legendarius", "Eximius", "Rarus", "Insolitus", "Vulgaris") AS rang_rarete
     FROM cartes
     LEFT JOIN collection ON collection.carte_id = cartes.id AND collection.user_id = ?
     LEFT JOIN carte_categorie ON carte_categorie.carte_id = cartes.id
@@ -94,7 +95,8 @@ if ($categorie_id > 0) {
     $types .= 'i';
     $valeurs[] = $categorie_id;
 }
-$sql .= ' ORDER BY manque, cartes.nom';
+// Tri : cartes possédées d'abord, puis de la plus rare (Arcanus) à la moins rare (Vulgaris), puis par nom
+$sql .= ' ORDER BY manque, rang_rarete, cartes.nom';
 $req = mysqli_prepare($db, $sql);
 mysqli_stmt_bind_param($req, $types, ...$valeurs);
 mysqli_stmt_execute($req);
