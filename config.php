@@ -19,6 +19,31 @@ define('DB_USER', lire_config('DB_USER', 'root'));
 define('DB_PASS', lire_config('DB_PASS', ''));
 define('DB_NAME', lire_config('DB_NAME', 'tcg_l2'));
 
+// Connexion à MySQL.
+// Si aucun mot de passe n'est donné par une variable d'environnement, on essaie
+// les mots de passe par défaut des serveurs locaux :
+// '' (vide) pour WAMP / XAMPP, 'root' pour UwAMP / MAMP.
+// $nom_base peut être vide ('') pour se connecter sans choisir de base (install.php).
+function connecter_mysql($nom_base)
+{
+    $mots_de_passe = [DB_PASS];
+    if (getenv('DB_PASS') === false) {
+        $mots_de_passe = array_unique([DB_PASS, '', 'root']);
+    }
+
+    $derniere_erreur = null;
+    foreach ($mots_de_passe as $mot_de_passe) {
+        try {
+            $db = mysqli_connect(DB_HOST, DB_USER, $mot_de_passe, $nom_base, DB_PORT);
+            mysqli_set_charset($db, 'utf8mb4');
+            return $db;
+        } catch (mysqli_sql_exception $ex) {
+            $derniere_erreur = $ex;
+        }
+    }
+    throw $derniere_erreur;
+}
+
 // Serveur mail SMTP
 define('SMTP_HOST', lire_config('SMTP_HOST', 'localhost'));
 define('SMTP_PORT', (int) lire_config('SMTP_PORT', '1025'));

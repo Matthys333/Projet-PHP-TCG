@@ -215,7 +215,9 @@ function tirer_rarete($rarete_min)
         $nombre -= $chance;
     }
     // Petite erreur d'arrondi possible avec les décimales : on donne la dernière rareté autorisée
-    return array_key_last($autorisees);
+    // (array_key_last() n'existe qu'à partir de PHP 7.3, on fait sans pour rester compatible)
+    $raretes_autorisees = array_keys($autorisees);
+    return end($raretes_autorisees);
 }
 
 // Réserve de boosters gratuits de l'accueil.

@@ -631,5 +631,1976 @@
   "categories": [
    "Anime / Jeu vidéo"
   ]
+ },
+ {
+  "nom": "Ford Pines",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Mythicus",
+  "image": "gravity-falls-ford-pines.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Stan Pines",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Legendarius",
+  "image": "gravity-falls-stan-pines.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Waddles",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Insolitus",
+  "image": "gravity-falls-waddles.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Yeo-Un Cheon",
+  "description": "Personnage principal de Nano Machine",
+  "rarete": "Arcanus",
+  "image": "nano-machine-yeo-un-cheon.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Gyeong-Un Mok",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Mythicus",
+  "image": "nano-machine-gyeong-un-mok.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Mun-Gyu",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Legendarius",
+  "image": "nano-machine-mun-gyu.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Maeng Seop",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Legendarius",
+  "image": "nano-machine-maeng-seop.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Ran-Yeong Mun",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Eximius",
+  "image": "nano-machine-ran-yeong-mun.jpg",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Mu-Hwa Yeon",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Eximius",
+  "image": "nano-machine-mu-hwa-yeon.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Sang-Hwa Ho",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Rarus",
+  "image": "nano-machine-sang-hwa-ho.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Baek-Gi",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Rarus",
+  "image": "nano-machine-baek-gi.jpg",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Yeo-Gun Wang",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Rarus",
+  "image": "nano-machine-yeo-gun-wang.jpg",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Heo-Bong",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Insolitus",
+  "image": "nano-machine-heo-bong.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Agui",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Insolitus",
+  "image": "nano-machine-agui.jpg",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Hobeopga",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Insolitus",
+  "image": "nano-machine-hobeopga.jpg",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Ga-Gyeong Jang",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Vulgaris",
+  "image": "nano-machine-ga-gyeong-jang.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Wang-Heul Go",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Vulgaris",
+  "image": "nano-machine-wang-heul-go.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Yeon Hwa",
+  "description": "Personnage secondaire de Nano Machine",
+  "rarete": "Vulgaris",
+  "image": "nano-machine-yeon-hwa.png",
+  "categories": [
+   "Nano Machine"
+  ]
+ },
+ {
+  "nom": "Soushirou Hoshina",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Arcanus",
+  "image": "kaiju-n-8-soushirou-hoshina.jpg",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Mina Ashiro",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Mythicus",
+  "image": "kaiju-n-8-mina-ashiro.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Kafka Hibino",
+  "description": "Personnage principal de Kaiju N°8",
+  "rarete": "Legendarius",
+  "image": "kaiju-n-8-kafka-hibino.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Reno Ichikawa",
+  "description": "Personnage principal de Kaiju N°8",
+  "rarete": "Legendarius",
+  "image": "kaiju-n-8-reno-ichikawa.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Kikoru Shinomiya",
+  "description": "Personnage principal de Kaiju N°8",
+  "rarete": "Eximius",
+  "image": "kaiju-n-8-kikoru-shinomiya.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Gen Narumi",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Eximius",
+  "image": "kaiju-n-8-gen-narumi.jpg",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Iharu Furuhashi",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Rarus",
+  "image": "kaiju-n-8-iharu-furuhashi.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Isao Shinomiya",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Rarus",
+  "image": "kaiju-n-8-isao-shinomiya.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Kaijuu Kyuu-gou",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Rarus",
+  "image": "kaiju-n-8-kaijuu-kyuu-gou.jpg",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Konomi Okonogi",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Insolitus",
+  "image": "kaiju-n-8-konomi-okonogi.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Bakko",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Insolitus",
+  "image": "kaiju-n-8-bakko.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Kaijuu 10-gou",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Insolitus",
+  "image": "kaiju-n-8-kaijuu-10-gou.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Haruichi Izumo",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Vulgaris",
+  "image": "kaiju-n-8-haruichi-izumo.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Aoi Kaguragi",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Vulgaris",
+  "image": "kaiju-n-8-aoi-kaguragi.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Akari Minase",
+  "description": "Personnage secondaire de Kaiju N°8",
+  "rarete": "Vulgaris",
+  "image": "kaiju-n-8-akari-minase.png",
+  "categories": [
+   "Kaiju N°8"
+  ]
+ },
+ {
+  "nom": "Albedo",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Arcanus",
+  "image": "overlord-albedo.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Momonga",
+  "description": "Personnage principal de Overlord",
+  "rarete": "Mythicus",
+  "image": "overlord-momonga.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Shalltear Bloodfallen",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Legendarius",
+  "image": "overlord-shalltear-bloodfallen.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Demiurge",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Legendarius",
+  "image": "overlord-demiurge.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Sebas Tian",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Eximius",
+  "image": "overlord-sebas-tian.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Narberal Gamma",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Eximius",
+  "image": "overlord-narberal-gamma.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Aura Bella Fiora",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Rarus",
+  "image": "overlord-aura-bella-fiora.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Lupusregina Beta",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Rarus",
+  "image": "overlord-lupusregina-beta.jpg",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Mare Bello Fiore",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Rarus",
+  "image": "overlord-mare-bello-fiore.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Pandora's Actor",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Insolitus",
+  "image": "overlord-pandora-s-actor.jpg",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Shizu Delta",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Insolitus",
+  "image": "overlord-shizu-delta.jpg",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Cocytus",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Insolitus",
+  "image": "overlord-cocytus.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Entoma Vasilissa Zeta",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Vulgaris",
+  "image": "overlord-entoma-vasilissa-zeta.jpg",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Solution Epsilon",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Vulgaris",
+  "image": "overlord-solution-epsilon.png",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Hamusuke",
+  "description": "Personnage secondaire de Overlord",
+  "rarete": "Vulgaris",
+  "image": "overlord-hamusuke.jpg",
+  "categories": [
+   "Overlord"
+  ]
+ },
+ {
+  "nom": "Enjin",
+  "description": "Personnage principal de Gachiakuta",
+  "rarete": "Arcanus",
+  "image": "gachiakuta-enjin.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Rudo",
+  "description": "Personnage principal de Gachiakuta",
+  "rarete": "Mythicus",
+  "image": "gachiakuta-rudo.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Riyou Reaper",
+  "description": "Personnage principal de Gachiakuta",
+  "rarete": "Legendarius",
+  "image": "gachiakuta-riyou-reaper.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Zanka Nijiku",
+  "description": "Personnage principal de Gachiakuta",
+  "rarete": "Legendarius",
+  "image": "gachiakuta-zanka-nijiku.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Amo Empool",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Eximius",
+  "image": "gachiakuta-amo-empool.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Rakurou Hizutome",
+  "description": "Personnage de Gachiakuta",
+  "rarete": "Eximius",
+  "image": "gachiakuta-rakurou-hizutome.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Falco Grice",
+  "description": "Personnage de Gachiakuta",
+  "rarete": "Rarus",
+  "image": "gachiakuta-falco-grice.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Jabber Wonger",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Rarus",
+  "image": "gachiakuta-jabber-wonger.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Excalibur",
+  "description": "Personnage de Gachiakuta",
+  "rarete": "Rarus",
+  "image": "gachiakuta-excalibur.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Tamsy Caines",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Insolitus",
+  "image": "gachiakuta-tamsy-caines.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Guita Heavy Fantasia",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Insolitus",
+  "image": "gachiakuta-guita-heavy-fantasia.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Semiu Grier",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Insolitus",
+  "image": "gachiakuta-semiu-grier.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Follo Tunito",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-follo-tunito.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Gris Rubion",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-gris-rubion.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Remlin Tissark",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-remlin-tissark.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Kamina",
+  "description": "Personnage principal de Gurren Lagann",
+  "rarete": "Arcanus",
+  "image": "gurren-lagann-kamina.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Simon",
+  "description": "Personnage principal de Gurren Lagann",
+  "rarete": "Mythicus",
+  "image": "gurren-lagann-simon.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Youko Littner",
+  "description": "Personnage principal de Gurren Lagann",
+  "rarete": "Legendarius",
+  "image": "gurren-lagann-youko-littner.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Nia Teppelin",
+  "description": "Personnage principal de Gurren Lagann",
+  "rarete": "Legendarius",
+  "image": "gurren-lagann-nia-teppelin.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Narrator",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Eximius",
+  "image": "gurren-lagann-narrator.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Viral",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Eximius",
+  "image": "gurren-lagann-viral.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Kittan Bachika",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Rarus",
+  "image": "gurren-lagann-kittan-bachika.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Boota",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Rarus",
+  "image": "gurren-lagann-boota.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Leeron Littner",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Rarus",
+  "image": "gurren-lagann-leeron-littner.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Lordgenome",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Insolitus",
+  "image": "gurren-lagann-lordgenome.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Rossiu Adai",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Insolitus",
+  "image": "gurren-lagann-rossiu-adai.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Anti-Spiral",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Insolitus",
+  "image": "gurren-lagann-anti-spiral.png",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Adiane",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Vulgaris",
+  "image": "gurren-lagann-adiane.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Kiyal Bachika",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Vulgaris",
+  "image": "gurren-lagann-kiyal-bachika.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Kiyoh Bachika",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Vulgaris",
+  "image": "gurren-lagann-kiyoh-bachika.jpg",
+  "categories": [
+   "Gurren Lagann"
+  ]
+ },
+ {
+  "nom": "Izumi Miyamura",
+  "description": "Personnage principal de Horimiya",
+  "rarete": "Arcanus",
+  "image": "horimiya-izumi-miyamura.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Kyouko Hori",
+  "description": "Personnage principal de Horimiya",
+  "rarete": "Mythicus",
+  "image": "horimiya-kyouko-hori.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Yuki Yoshikawa",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Legendarius",
+  "image": "horimiya-yuki-yoshikawa.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Remi Ayasaki",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Legendarius",
+  "image": "horimiya-remi-ayasaki.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Kyousuke Hori",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Eximius",
+  "image": "horimiya-kyousuke-hori.jpg",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Tooru Ishikawa",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Eximius",
+  "image": "horimiya-tooru-ishikawa.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Akane Yanagi",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Rarus",
+  "image": "horimiya-akane-yanagi.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Shuu Iura",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Rarus",
+  "image": "horimiya-shuu-iura.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Sakura Kouno",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Rarus",
+  "image": "horimiya-sakura-kouno.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Honoka Sawada",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Insolitus",
+  "image": "horimiya-honoka-sawada.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Kakeru Sengoku",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Insolitus",
+  "image": "horimiya-kakeru-sengoku.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Souta Hori",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Insolitus",
+  "image": "horimiya-souta-hori.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Kouichi Shindou",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Vulgaris",
+  "image": "horimiya-kouichi-shindou.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Yuriko Hori",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Vulgaris",
+  "image": "horimiya-yuriko-hori.jpg",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Motoko Iura",
+  "description": "Personnage secondaire de Horimiya",
+  "rarete": "Vulgaris",
+  "image": "horimiya-motoko-iura.png",
+  "categories": [
+   "Horimiya"
+  ]
+ },
+ {
+  "nom": "Maomao",
+  "description": "Personnage principal de Les carnets de l'apothicaire",
+  "rarete": "Arcanus",
+  "image": "les-carnets-de-l-apothicaire-maomao.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Jinshi",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Mythicus",
+  "image": "les-carnets-de-l-apothicaire-jinshi.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Rouran",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Legendarius",
+  "image": "les-carnets-de-l-apothicaire-rouran.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Gyokuyou",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Legendarius",
+  "image": "les-carnets-de-l-apothicaire-gyokuyou.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Gaoshun",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Eximius",
+  "image": "les-carnets-de-l-apothicaire-gaoshun.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Rifa",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Eximius",
+  "image": "les-carnets-de-l-apothicaire-rifa.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Lakan",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Rarus",
+  "image": "les-carnets-de-l-apothicaire-lakan.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Aaduo",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Rarus",
+  "image": "les-carnets-de-l-apothicaire-aaduo.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Xiaolan",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Rarus",
+  "image": "les-carnets-de-l-apothicaire-xiaolan.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Lihaku",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Insolitus",
+  "image": "les-carnets-de-l-apothicaire-lihaku.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Pairin",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Insolitus",
+  "image": "les-carnets-de-l-apothicaire-pairin.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Riishu",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Insolitus",
+  "image": "les-carnets-de-l-apothicaire-riishu.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Meimei",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Vulgaris",
+  "image": "les-carnets-de-l-apothicaire-meimei.jpg",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Ruomen",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Vulgaris",
+  "image": "les-carnets-de-l-apothicaire-ruomen.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Suirei",
+  "description": "Personnage secondaire de Les carnets de l'apothicaire",
+  "rarete": "Vulgaris",
+  "image": "les-carnets-de-l-apothicaire-suirei.png",
+  "categories": [
+   "Les carnets de l'apothicaire"
+  ]
+ },
+ {
+  "nom": "Sonic the Hedgehog",
+  "description": "Personnage de Sonic",
+  "rarete": "Arcanus",
+  "image": "sonic-sonic-the-hedgehog.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Knuckles the Echidna",
+  "description": "Personnage de Sonic",
+  "rarete": "Eximius",
+  "image": "sonic-knuckles-the-echidna.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Cream the Rabbit",
+  "description": "Personnage de Sonic",
+  "rarete": "Vulgaris",
+  "image": "sonic-cream-the-rabbit.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Espio the Chameleon",
+  "description": "Personnage de Sonic",
+  "rarete": "Vulgaris",
+  "image": "sonic-espio-the-chameleon.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Big the Cat",
+  "description": "Personnage de Sonic",
+  "rarete": "Vulgaris",
+  "image": "sonic-big-the-cat.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Luffy Monkey",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Arcanus",
+  "image": "one-piece-luffy-monkey.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Zoro Roronoa",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Mythicus",
+  "image": "one-piece-zoro-roronoa.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Sanji",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Legendarius",
+  "image": "one-piece-sanji.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Robin Nico",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Legendarius",
+  "image": "one-piece-robin-nico.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Law Trafalgar",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Eximius",
+  "image": "one-piece-law-trafalgar.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Nami",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Eximius",
+  "image": "one-piece-nami.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Ace Portgas",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Rarus",
+  "image": "one-piece-ace-portgas.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Chopper Tony Tony",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Rarus",
+  "image": "one-piece-chopper-tony-tony.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Usopp",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Rarus",
+  "image": "one-piece-usopp.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Shanks",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Insolitus",
+  "image": "one-piece-shanks.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Brook",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Insolitus",
+  "image": "one-piece-brook.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Hancock Boa",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Insolitus",
+  "image": "one-piece-hancock-boa.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Doflamingo Donquixote",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Vulgaris",
+  "image": "one-piece-doflamingo-donquixote.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Newgate Edward",
+  "description": "Personnage secondaire de One Piece",
+  "rarete": "Vulgaris",
+  "image": "one-piece-newgate-edward.jpg",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Franky",
+  "description": "Personnage principal de One Piece",
+  "rarete": "Vulgaris",
+  "image": "one-piece-franky.png",
+  "categories": [
+   "One Piece"
+  ]
+ },
+ {
+  "nom": "Malenia",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Arcanus",
+  "image": "elden-ring-malenia.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Mohg",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Rarus",
+  "image": "elden-ring-mohg.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Blaidd",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Insolitus",
+  "image": "elden-ring-blaidd.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Alexander",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Vulgaris",
+  "image": "elden-ring-alexander.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Patches",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Vulgaris",
+  "image": "elden-ring-patches.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Sellen",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Vulgaris",
+  "image": "elden-ring-sellen.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Ichigo Kurosaki",
+  "description": "Personnage principal de Bleach",
+  "rarete": "Arcanus",
+  "image": "bleach-ichigo-kurosaki.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Kisuke Urahara",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Mythicus",
+  "image": "bleach-kisuke-urahara.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Rukia Kuchiki",
+  "description": "Personnage principal de Bleach",
+  "rarete": "Legendarius",
+  "image": "bleach-rukia-kuchiki.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Yoruichi Shihouin",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Legendarius",
+  "image": "bleach-yoruichi-shihouin.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Sousuke Aizen",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Eximius",
+  "image": "bleach-sousuke-aizen.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Kenpachi Zaraki",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Eximius",
+  "image": "bleach-kenpachi-zaraki.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Ulquiorra Cifer",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Rarus",
+  "image": "bleach-ulquiorra-cifer.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Grimmjow Jaegerjaquez",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Rarus",
+  "image": "bleach-grimmjow-jaegerjaquez.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Orihime Inoue",
+  "description": "Personnage principal de Bleach",
+  "rarete": "Rarus",
+  "image": "bleach-orihime-inoue.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Toushirou Hitsugaya",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Insolitus",
+  "image": "bleach-toushirou-hitsugaya.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Byakuya Kuchiki",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Insolitus",
+  "image": "bleach-byakuya-kuchiki.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Jirou Sakuranosuke Shunsui Kyouraku",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Insolitus",
+  "image": "bleach-jirou-sakuranosuke-shunsui-kyouraku.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Shinji Hirako",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Vulgaris",
+  "image": "bleach-shinji-hirako.jpg",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Gin Ichimaru",
+  "description": "Personnage secondaire de Bleach",
+  "rarete": "Vulgaris",
+  "image": "bleach-gin-ichimaru.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Renji Abarai",
+  "description": "Personnage principal de Bleach",
+  "rarete": "Vulgaris",
+  "image": "bleach-renji-abarai.png",
+  "categories": [
+   "Bleach"
+  ]
+ },
+ {
+  "nom": "Ellie",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Arcanus",
+  "image": "the-last-of-us-ellie.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Abby",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Legendarius",
+  "image": "the-last-of-us-abby.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Riley",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Rarus",
+  "image": "the-last-of-us-riley.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Lev",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Rarus",
+  "image": "the-last-of-us-lev.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Bill",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Insolitus",
+  "image": "the-last-of-us-bill.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Jesse",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Vulgaris",
+  "image": "the-last-of-us-jesse.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Yara",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Vulgaris",
+  "image": "the-last-of-us-yara.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Aguero Agnis Khun",
+  "description": "Personnage principal de Tower Of God",
+  "rarete": "Arcanus",
+  "image": "tower-of-god-aguero-agnis-khun.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Twenty-Fifth Baam",
+  "description": "Personnage principal de Tower Of God",
+  "rarete": "Mythicus",
+  "image": "tower-of-god-twenty-fifth-baam.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Rak Wraithraiser",
+  "description": "Personnage principal de Tower Of God",
+  "rarete": "Legendarius",
+  "image": "tower-of-god-rak-wraithraiser.jpg",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Endorsi Jahad",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Legendarius",
+  "image": "tower-of-god-endorsi-jahad.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Yuri Ha Jahad",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Eximius",
+  "image": "tower-of-god-yuri-ha-jahad.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Hwaryun",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Eximius",
+  "image": "tower-of-god-hwaryun.jpg",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Urek Mazino",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Rarus",
+  "image": "tower-of-god-urek-mazino.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Lero-Ro",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Rarus",
+  "image": "tower-of-god-lero-ro.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Hatz",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Rarus",
+  "image": "tower-of-god-hatz.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Anaak Jahad",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Insolitus",
+  "image": "tower-of-god-anaak-jahad.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Rachel",
+  "description": "Personnage principal de Tower Of God",
+  "rarete": "Insolitus",
+  "image": "tower-of-god-rachel.jpg",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "White",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Insolitus",
+  "image": "tower-of-god-white.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Wangnan Ja",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Vulgaris",
+  "image": "tower-of-god-wangnan-ja.jpg",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Jin-Seong Ha",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Vulgaris",
+  "image": "tower-of-god-jin-seong-ha.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Shibisu",
+  "description": "Personnage secondaire de Tower Of God",
+  "rarete": "Vulgaris",
+  "image": "tower-of-god-shibisu.png",
+  "categories": [
+   "Tower Of God"
+  ]
+ },
+ {
+  "nom": "Amalia",
+  "description": "Personnage de Wakfu",
+  "rarete": "Legendarius",
+  "image": "wakfu-amalia.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Ruel Stroud",
+  "description": "Personnage de Wakfu",
+  "rarete": "Rarus",
+  "image": "wakfu-ruel-stroud.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Nox",
+  "description": "Personnage de Wakfu",
+  "rarete": "Rarus",
+  "image": "wakfu-nox.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Grougaloragran",
+  "description": "Personnage de Wakfu",
+  "rarete": "Insolitus",
+  "image": "wakfu-grougaloragran.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Phaeris",
+  "description": "Personnage de Wakfu",
+  "rarete": "Vulgaris",
+  "image": "wakfu-phaeris.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Chibi",
+  "description": "Personnage de Wakfu",
+  "rarete": "Vulgaris",
+  "image": "wakfu-chibi.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Dipper Pines",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Legendarius",
+  "image": "gravity-falls-dipper-pines.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Mabel Pines",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Eximius",
+  "image": "gravity-falls-mabel-pines.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Soos Ramirez",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Eximius",
+  "image": "gravity-falls-soos-ramirez.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Gideon Gleeful",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Rarus",
+  "image": "gravity-falls-gideon-gleeful.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Pacifica Northwest",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Rarus",
+  "image": "gravity-falls-pacifica-northwest.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Old Man McGucket",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Insolitus",
+  "image": "gravity-falls-old-man-mcgucket.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Robbie Valentino",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Insolitus",
+  "image": "gravity-falls-robbie-valentino.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Candy Chiu",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Vulgaris",
+  "image": "gravity-falls-candy-chiu.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Shadow the Hedgehog",
+  "description": "Personnage de Sonic",
+  "rarete": "Mythicus",
+  "image": "sonic-shadow-the-hedgehog.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Doctor Eggman",
+  "description": "Personnage de Sonic",
+  "rarete": "Legendarius",
+  "image": "sonic-doctor-eggman.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Silver the Hedgehog",
+  "description": "Personnage de Sonic",
+  "rarete": "Rarus",
+  "image": "sonic-silver-the-hedgehog.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Rouge the Bat",
+  "description": "Personnage de Sonic",
+  "rarete": "Rarus",
+  "image": "sonic-rouge-the-bat.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "E-123 Omega",
+  "description": "Personnage de Sonic",
+  "rarete": "Insolitus",
+  "image": "sonic-e-123-omega.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Radahn",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Mythicus",
+  "image": "elden-ring-radahn.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Melina",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Legendarius",
+  "image": "elden-ring-melina.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Marika",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Eximius",
+  "image": "elden-ring-marika.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Morgott",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Eximius",
+  "image": "elden-ring-morgott.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Messmer",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Rarus",
+  "image": "elden-ring-messmer.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Rennala",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Rarus",
+  "image": "elden-ring-rennala.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Godrick",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Insolitus",
+  "image": "elden-ring-godrick.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Rykard",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Insolitus",
+  "image": "elden-ring-rykard.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Joel",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Mythicus",
+  "image": "the-last-of-us-joel.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Tess",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Eximius",
+  "image": "the-last-of-us-tess.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Dina",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Rarus",
+  "image": "the-last-of-us-dina.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Sam",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Insolitus",
+  "image": "the-last-of-us-sam.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Owen",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Vulgaris",
+  "image": "the-last-of-us-owen.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Adamaï",
+  "description": "Personnage de Wakfu",
+  "rarete": "Legendarius",
+  "image": "wakfu-adamai.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Evangelyne",
+  "description": "Personnage de Wakfu",
+  "rarete": "Eximius",
+  "image": "wakfu-evangelyne.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Tristepin Percedal",
+  "description": "Personnage de Wakfu",
+  "rarete": "Eximius",
+  "image": "wakfu-tristepin-percedal.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Goultard",
+  "description": "Personnage de Wakfu",
+  "rarete": "Rarus",
+  "image": "wakfu-goultard.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Rubilax",
+  "description": "Personnage de Wakfu",
+  "rarete": "Insolitus",
+  "image": "wakfu-rubilax.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Joris",
+  "description": "Personnage de Wakfu",
+  "rarete": "Insolitus",
+  "image": "wakfu-joris.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Az",
+  "description": "Personnage de Wakfu",
+  "rarete": "Vulgaris",
+  "image": "wakfu-az.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Bill Cipher",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Arcanus",
+  "image": "gravity-falls-bill-cipher.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Wendy Corduroy",
+  "description": "Personnage de Gravity Falls",
+  "rarete": "Rarus",
+  "image": "gravity-falls-wendy-corduroy.webp",
+  "categories": [
+   "Gravity Falls"
+  ]
+ },
+ {
+  "nom": "Tails",
+  "description": "Personnage de Sonic",
+  "rarete": "Legendarius",
+  "image": "sonic-tails.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Metal Sonic",
+  "description": "Personnage de Sonic",
+  "rarete": "Eximius",
+  "image": "sonic-metal-sonic.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Amy Rose",
+  "description": "Personnage de Sonic",
+  "rarete": "Rarus",
+  "image": "sonic-amy-rose.webp",
+  "categories": [
+   "Sonic"
+  ]
+ },
+ {
+  "nom": "Ranni",
+  "description": "Personnage de Elden Ring",
+  "rarete": "Legendarius",
+  "image": "elden-ring-ranni.webp",
+  "categories": [
+   "Elden Ring"
+  ]
+ },
+ {
+  "nom": "Marlene",
+  "description": "Personnage de The Last Of Us",
+  "rarete": "Eximius",
+  "image": "the-last-of-us-marlene.webp",
+  "categories": [
+   "The Last Of Us"
+  ]
+ },
+ {
+  "nom": "Yugo",
+  "description": "Personnage de Wakfu",
+  "rarete": "Arcanus",
+  "image": "wakfu-yugo.webp",
+  "categories": [
+   "Wakfu"
+  ]
+ },
+ {
+  "nom": "Qilby",
+  "description": "Personnage de Wakfu",
+  "rarete": "Mythicus",
+  "image": "wakfu-qilby.webp",
+  "categories": [
+   "Wakfu"
+  ]
  }
 ]

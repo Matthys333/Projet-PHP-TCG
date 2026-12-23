@@ -39,6 +39,7 @@ admin/               index.php, cartes.php, carte_form.php, categories.php, util
 css/style.css
 images/cartes/       images des cartes
 data/cartes.json     cartes importées par install.php
+outils/              importer_univers.php : crée des cartes à partir d'animes / jeux (à lancer dans un terminal)
 Dockerfile, docker-compose.yml
 ```
 
@@ -47,7 +48,7 @@ Dockerfile, docker-compose.yml
 Deux méthodes au choix :
 
 - **Méthode 1 : Docker** (recommandée) : les mêmes commandes sur Linux et sur Windows, et tout est déjà configuré (PHP, MySQL, serveur de mails, phpMyAdmin).
-- **Méthode 2 : sans Docker** : avec WAMP ou XAMPP sur Windows, avec PHP et MariaDB installés à la main sur Linux.
+- **Méthode 2 : sans Docker** : avec UwAMP, WAMP ou XAMPP sur Windows, avec PHP et MariaDB installés à la main sur Linux.
 
 Dans les deux cas, il faut d'abord **récupérer le code**.
 
@@ -128,15 +129,23 @@ Si un port est déjà utilisé (erreur `port is already allocated`), changer le 
 
 ### Méthode 2 : sans Docker
 
-#### Windows avec WAMP (ou XAMPP)
+#### Windows avec UwAMP, WAMP ou XAMPP
 
-1. Installer [WampServer](https://www.wampserver.com/) (ou [XAMPP](https://www.apachefriends.org/)), puis le lancer : l'icône WAMP doit devenir **verte** (pour XAMPP : démarrer **Apache** et **MySQL** dans le panneau).
-2. Placer le dossier du projet dans :
+**La base de données n'a pas besoin d'être créée à la main** : il n'y a pas de fichier `.sql` à importer. Le fichier `install.php` crée la base `tcg_l2`, toutes les tables et les 67 cartes à partir d'un MySQL vide.
+
+1. Installer et lancer le serveur :
+   - [UwAMP](https://www.uwamp.com/) : lancer `UwAmp.exe`, puis vérifier que **Apache** et **MySQL** sont démarrés ;
+   - [WampServer](https://www.wampserver.com/) : l'icône WAMP doit devenir **verte** ;
+   - [XAMPP](https://www.apachefriends.org/) : démarrer **Apache** et **MySQL** dans le panneau.
+2. Placer le dossier du projet dans le dossier web du serveur :
+   - UwAMP : `UwAmp\www\Projet-PHP-TCG`
    - WAMP : `C:\wamp64\www\Projet-PHP-TCG`
    - XAMPP : `C:\xampp\htdocs\Projet-PHP-TCG`
-3. Vérifier `config.php` : par défaut le site se connecte à MySQL avec l'utilisateur `root`, **sans mot de passe**, sur le port `3306`, ce qui correspond à WAMP et XAMPP. Si votre MySQL utilise un autre port (par exemple `3307` pour MariaDB dans WAMP), changer `'3306'` dans la ligne `DB_PORT` de `config.php`.
+3. Rien à modifier dans `config.php` : le site se connecte à MySQL avec l'utilisateur `root` et essaie tout seul les deux mots de passe par défaut, **vide** (WAMP, XAMPP) puis **`root`** (UwAMP). Le port par défaut est `3306`. Si votre MySQL utilise un autre port (par exemple `3307` pour MariaDB dans WAMP), changer `'3306'` dans la ligne `DB_PORT` de `config.php`. Si votre mot de passe `root` est différent, le mettre dans la ligne `DB_PASS`.
 4. Ouvrir **http://localhost/Projet-PHP-TCG/install.php** et créer le compte administrateur.
 5. Ouvrir **http://localhost/Projet-PHP-TCG/** et jouer.
+
+Le site fonctionne avec **PHP 7.0 ou plus récent** (la version de PHP par défaut d'UwAMP suffit) et MySQL 5.7 ou plus récent.
 
 #### Linux (Ubuntu / Debian) avec PHP et MariaDB
 
@@ -175,6 +184,39 @@ Le site fonctionne sans serveur de mails (l'inscription marche, seul le mail de 
 ### Se connecter à l'administration
 
 Se connecter sur le site avec le compte administrateur créé dans `install.php` : un lien **Admin** apparaît dans le menu du haut (gestion des cartes, des catégories et des utilisateurs).
+
+## Ajouter des cartes
+
+### Une carte à la fois
+
+Dans l'administration : **Admin → Cartes → Ajouter une carte** (nom, description, rareté, image, catégories).
+
+### Des univers entiers, automatiquement
+
+Le script `outils/importer_univers.php` crée les cartes de plusieurs univers d'un coup (One Piece, Bleach, Sonic, Elden Ring...). Ce n'est pas une page du site : il se lance **dans un terminal**, depuis le dossier du projet, avec PHP installé sur la machine (extension `openssl` activée) :
+
+```bash
+php outils/importer_univers.php
+```
+
+Pour un seul univers :
+
+```bash
+php outils/importer_univers.php "One Piece"
+```
+
+Pour chaque univers, il récupère les 15 personnages les plus populaires, télécharge leur image dans `images/cartes/` et les ajoute à `data/cartes.json`, avec une catégorie au nom de l'univers (donc un booster à thème par univers). Le personnage le plus populaire devient Arcanus, les moins populaires Vulgaris.
+
+- **Animes et mangas** : les personnages viennent de l'API publique d'[AniList](https://anilist.co), triés par nombre de fans.
+- **Jeux et séries** (Gravity Falls, Sonic, Elden Ring, The Last of Us, Wakfu) : les images viennent des wikis Fandom, et la liste des personnages est écrite dans le script, du plus rare au plus commun.
+
+La liste des univers, le nombre de cartes par univers et l'échelle des raretés se règlent en haut du script. Les wikis Fandom refusent parfois les téléchargements trop rapides : le script réessaie, et s'il manque encore des images il suffit de le relancer, il n'ajoute que les cartes manquantes.
+
+Ensuite, pour mettre les nouvelles cartes dans la base : ouvrir à nouveau **install.php**. Il ajoute les cartes de `data/cartes.json` qui ne sont pas encore dans la base, sans toucher aux comptes ni aux collections. Avec Docker, reconstruire d'abord le site (`docker compose up -d --build`) pour que les nouvelles images soient copiées.
+
+Les noms et descriptions sont créés automatiquement (par exemple « Personnage principal de One Piece ») : on peut les modifier dans `data/cartes.json` avant l'import, ou dans l'administration après.
+
+Les images appartiennent à leurs auteurs (studios, éditeurs) ; elles sont utilisées ici uniquement dans le cadre d'un projet de cours non commercial.
 
 ## Sécurité
 

@@ -6,8 +6,7 @@ require_once __DIR__ . '/../config.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $db = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
-    mysqli_set_charset($db, 'utf8mb4');
+    $db = connecter_mysql(DB_NAME);
 } catch (mysqli_sql_exception $e) {
     // On n'affiche pas le détail de l'erreur à l'utilisateur (sécurité)
     error_log('Erreur connexion BDD : ' . $e->getMessage());

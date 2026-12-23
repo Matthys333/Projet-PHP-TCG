@@ -17,8 +17,7 @@ function e($texte)
 
 // 1. Connexion au serveur MySQL (sans choisir de base pour l'instant)
 try {
-    $db = mysqli_connect(DB_HOST, DB_USER, DB_PASS, '', DB_PORT);
-    mysqli_set_charset($db, 'utf8mb4');
+    $db = connecter_mysql('');
 } catch (mysqli_sql_exception $ex) {
     die('<h1>Impossible de se connecter à MySQL</h1><p>Vérifiez les paramètres dans config.php.</p>');
 }
@@ -133,19 +132,26 @@ mysqli_query($db, "CREATE TABLE IF NOT EXISTS echanges (
     FOREIGN KEY (carte_demandee_id) REFERENCES cartes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB");
 
-// 3. Import des cartes depuis data/cartes.json (seulement si la table est vide)
-$resultat = mysqli_query($db, 'SELECT COUNT(*) AS nb FROM cartes');
-$nb_cartes = (int) mysqli_fetch_assoc($resultat)['nb'];
+// 3. Import des cartes depuis data/cartes.json
+// On ajoute seulement les cartes qui ne sont pas encore dans la base (on les reconnaît à leur image).
+// Comme ça, on peut relancer install.php après avoir ajouté des cartes dans data/cartes.json.
+$cartes = json_decode(file_get_contents(__DIR__ . '/data/cartes.json'), true);
+$nb_nouvelles = 0;
 
-if ($nb_cartes === 0) {
-    $cartes = json_decode(file_get_contents(__DIR__ . '/data/cartes.json'), true);
-
+if (is_array($cartes)) {
+    $req_existe = mysqli_prepare($db, 'SELECT id FROM cartes WHERE image = ?');
     $req_carte = mysqli_prepare($db, 'INSERT INTO cartes (nom, description, rarete, image) VALUES (?, ?, ?, ?)');
     $req_cat = mysqli_prepare($db, 'INSERT INTO categories (nom) VALUES (?)');
     $req_cherche_cat = mysqli_prepare($db, 'SELECT id FROM categories WHERE nom = ?');
     $req_lien = mysqli_prepare($db, 'INSERT INTO carte_categorie (carte_id, categorie_id) VALUES (?, ?)');
 
     foreach ($cartes as $carte) {
+        mysqli_stmt_bind_param($req_existe, 's', $carte['image']);
+        mysqli_stmt_execute($req_existe);
+        if (mysqli_fetch_assoc(mysqli_stmt_get_result($req_existe))) {
+            continue; // déjà dans la base
+        }
+
         mysqli_stmt_bind_param($req_carte, 'ssss', $carte['nom'], $carte['description'], $carte['rarete'], $carte['image']);
         mysqli_stmt_execute($req_carte);
         $carte_id = mysqli_insert_id($db);
@@ -166,9 +172,12 @@ if ($nb_cartes === 0) {
             mysqli_stmt_bind_param($req_lien, 'ii', $carte_id, $categorie_id);
             mysqli_stmt_execute($req_lien);
         }
+        $nb_nouvelles++;
     }
-    $nb_cartes = count($cartes);
 }
+
+$resultat = mysqli_query($db, 'SELECT COUNT(*) AS nb FROM cartes');
+$nb_cartes = (int) mysqli_fetch_assoc($resultat)['nb'];
 
 // 4. Y a-t-il déjà un administrateur ?
 $resultat = mysqli_query($db, "SELECT COUNT(*) AS nb FROM users WHERE role = 'admin'");
@@ -213,7 +222,7 @@ if (!$admin_existe && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="alert alert-success">
         ✅ Base <strong><?= e(DB_NAME) ?></strong> et tables créées.<br>
-        ✅ <?= $nb_cartes ?> cartes dans la base.
+        ✅ <?= $nb_cartes ?> cartes dans la base<?= $nb_nouvelles > 0 ? ' (dont ' . $nb_nouvelles . ' ajoutées maintenant)' : '' ?>.
     </div>
 
     <?php if ($termine): ?>
