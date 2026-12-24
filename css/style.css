@@ -1146,3 +1146,436 @@ a {
 .pity > div > div {
     min-width: 200px;
 }
+
+/* ---------- Révélation des cartes rares (Legendarius et plus) ---------- */
+/* Niveau 1 = Legendarius (aura dorée), 2 = Mythicus (aura rouge), 3 = Arcanus (aura blanche et bleue) */
+body.sans-defilement {
+    overflow: hidden;
+}
+
+.ecran-revelation {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    overflow: clip; /* empêche l'écran de défiler quand un bouton reçoit le focus */
+    transition: opacity 0.4s;
+}
+
+.ecran-revelation.fermeture {
+    opacity: 0;
+}
+
+.revelation-fond {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(40, 30, 20, 0.95), rgba(3, 3, 6, 0.97) 65%);
+    backdrop-filter: blur(6px);
+}
+
+.revelation-passer {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+}
+
+/* --- Le paquet et les mains --- */
+.revelation-paquet {
+    position: absolute;
+    left: 50%;
+    bottom: 9vh;
+    width: 84px;
+    height: 118px;
+    margin-left: -42px;
+    z-index: 3;
+    cursor: pointer;
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.revelation-paquet.cache {
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+}
+
+/* Dos des cartes du paquet (même motif que le dos de la carte révélée) */
+.paquet-carte,
+.revelation-dos {
+    border-radius: 7px;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 6px, transparent 6px 12px),
+        radial-gradient(circle at 50% 45%, #24305a, #0a0c14 75%);
+    border: 2px solid #c9b27a;
+}
+
+.paquet-carte {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.main {
+    position: absolute;
+    top: -4px;
+    width: 100px;
+    height: 130px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.main-gauche { left: -64px; }
+.main-droite { right: -64px; }
+
+.main svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.main-droite svg {
+    transform: scaleX(-1);
+}
+
+.main .peau {
+    fill: #f0c39c;
+    stroke: #a8724f;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.main .manche {
+    fill: #2b3a68;
+    stroke: #1a2342;
+    stroke-width: 2;
+}
+
+/* --- Les étapes (une par carte rare) --- */
+.revelation-etape {
+    --c1: #ffd34d;
+    --c2: #ff9a1f;
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding-bottom: 8vh;
+    pointer-events: none;
+    overflow: clip;
+}
+
+.revelation-etape.active {
+    display: flex;
+}
+
+.revelation-etape .revelation-carte,
+.revelation-etape .revelation-texte button {
+    pointer-events: auto;
+}
+
+.revelation-etape.niveau-2 { --c1: #ff3434; --c2: #ff8a5c; }
+.revelation-etape.niveau-3 { --c1: #ffffff; --c2: #3fa9ff; }
+
+/* Halo de couleur sur tout l'écran, quand l'aura apparaît */
+.revelation-etape::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 900px;
+    height: 900px;
+    margin: -450px 0 0 -450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--c1) 0%, var(--c2) 18%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+.revelation-etape.aura::before { opacity: 0.18; }
+.revelation-etape.tremble-2::before { opacity: 0.26; }
+.revelation-etape.tremble-3::before { opacity: 0.34; }
+.revelation-etape.revelee::before { opacity: 0.3; }
+
+/* Rayons qui tournent derrière la carte, une fois révélée */
+.revelation-rayons {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 1100px;
+    height: 1100px;
+    margin: -550px 0 0 -550px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, var(--c1) 0deg 4deg, transparent 4deg 12deg, var(--c2) 12deg 15deg, transparent 15deg 22deg);
+    -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%);
+    mask: radial-gradient(circle, #000 10%, transparent 62%);
+    opacity: 0;
+    animation: rayons-tournent 14s linear infinite;
+    transition: opacity 0.8s;
+}
+
+.revelation-etape.revelee .revelation-rayons { opacity: 0.35; }
+.revelation-etape.revelee.niveau-2 .revelation-rayons { opacity: 0.5; animation-duration: 10s; }
+.revelation-etape.revelee.niveau-3 .revelation-rayons { opacity: 0.65; animation-duration: 6s; }
+
+@keyframes rayons-tournent {
+    to { transform: rotate(360deg); }
+}
+
+/* --- La carte distribuée --- */
+.revelation-carte {
+    position: relative;
+    width: min(250px, 58vw);
+    aspect-ratio: 63 / 88;
+    perspective: 1000px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.revelation-etape:not(.distribuee) .revelation-carte {
+    opacity: 0;
+}
+
+.revelation-tremble {
+    position: absolute;
+    inset: 0;
+}
+
+.revelation-dos,
+.revelation-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.revelation-dos {
+    border-width: 3px;
+    border-radius: 4.6% / 3.3%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.revelation-dos img {
+    width: 45%;
+    opacity: 0.9;
+}
+
+.revelation-face {
+    transform: rotateY(-180deg);
+    visibility: hidden;
+}
+
+.revelation-face .carte-face {
+    height: 100%;
+}
+
+/* Retournement : la face (qui contient des effets 3D) n'apparaît qu'au milieu du mouvement */
+.revelation-etape.revelee .revelation-dos {
+    transform: rotateY(180deg);
+    visibility: hidden;
+    transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1), visibility 0s 0.18s;
+}
+
+.revelation-etape.revelee .revelation-face {
+    transform: rotateY(0deg);
+    visibility: visible;
+    transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1), visibility 0s 0.18s;
+}
+
+/* --- L'aura autour de la carte (flammes colorées qui tournent) --- */
+.revelation-aura {
+    position: absolute;
+    inset: -16% -22%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c1), var(--c2), var(--c1));
+    filter: blur(26px);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.6s, transform 0.6s;
+    animation: aura-tourne 2.4s linear infinite;
+}
+
+.revelation-etape.aura .revelation-aura {
+    opacity: 0.75;
+    transform: scale(1);
+}
+
+.revelation-etape.tremble-2 .revelation-aura { opacity: 0.9; transform: scale(1.1); animation-duration: 1.4s; }
+.revelation-etape.tremble-3 .revelation-aura { opacity: 1; transform: scale(1.22); animation-duration: 0.7s; }
+.revelation-etape.revelee .revelation-aura { opacity: 0.55; transform: scale(1.05); }
+
+@keyframes aura-tourne {
+    to { rotate: 360deg; }
+}
+
+/* Le contour du dos prend la couleur de l'aura */
+.revelation-etape.aura .revelation-dos {
+    border-color: var(--c1);
+    box-shadow: 0 0 18px var(--c1), inset 0 0 25px var(--c2);
+}
+
+/* --- Les paliers de tremblement --- */
+.revelation-etape.tremble-1 .revelation-tremble { animation: tremble-leger 0.18s linear infinite; }
+.revelation-etape.tremble-2 .revelation-tremble { animation: tremble-moyen 0.12s linear infinite; }
+.revelation-etape.tremble-3 .revelation-tremble { animation: tremble-fort 0.08s linear infinite; }
+
+@keyframes tremble-leger {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25%      { transform: translate(-2px, 1px) rotate(-0.6deg); }
+    75%      { transform: translate(2px, -1px) rotate(0.6deg); }
+}
+
+@keyframes tremble-moyen {
+    0%, 100% { transform: translate(0, 0) rotate(0) scale(1.03); }
+    25%      { transform: translate(-5px, 2px) rotate(-1.5deg) scale(1.03); }
+    75%      { transform: translate(5px, -2px) rotate(1.5deg) scale(1.03); }
+}
+
+@keyframes tremble-fort {
+    0%, 100% { transform: translate(0, 0) rotate(0) scale(1.07); }
+    25%      { transform: translate(-10px, 4px) rotate(-3deg) scale(1.07); }
+    50%      { transform: translate(6px, -6px) rotate(2deg) scale(1.07); }
+    75%      { transform: translate(10px, 3px) rotate(3deg) scale(1.07); }
+}
+
+/* Petit rebond quand la carte se retourne */
+.revelation-etape.revelee .revelation-tremble {
+    animation: rebond 0.6s ease-out;
+}
+
+@keyframes rebond {
+    0%   { transform: scale(0.92); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Onde de choc au moment du retournement */
+.revelation-onde {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 200px;
+    height: 200px;
+    margin: -100px 0 0 -100px;
+    border-radius: 50%;
+    border: 3px solid var(--c1);
+    box-shadow: 0 0 30px var(--c2);
+    opacity: 0;
+}
+
+.revelation-etape.revelee .revelation-onde {
+    animation: onde 0.9s ease-out forwards;
+}
+
+.revelation-etape.revelee.niveau-3 .revelation-onde {
+    animation-duration: 1.3s;
+}
+
+@keyframes onde {
+    0%   { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(6); opacity: 0; }
+}
+
+/* Étincelles (créées en JavaScript) */
+.revelation-particules {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+}
+
+.revelation-particules span {
+    position: absolute;
+    width: var(--taille);
+    height: var(--taille);
+    border-radius: 50%;
+    background: var(--c1);
+    box-shadow: 0 0 8px var(--c2);
+    animation: particule 1.2s ease-out forwards;
+}
+
+.revelation-particules span:nth-child(2n) {
+    background: var(--c2);
+}
+
+@keyframes particule {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0.3); opacity: 0; }
+}
+
+/* Texte sous la carte, affiché après le retournement */
+.revelation-texte {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(15px);
+    z-index: 2;
+    min-height: 120px;
+}
+
+.revelation-etape:not(.revelee) .revelation-texte button {
+    pointer-events: none;
+}
+
+.revelation-etape.revelee .revelation-texte {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s 0.6s, transform 0.5s 0.6s;
+}
+
+.revelation-rarete {
+    display: inline-block;
+    margin: 0;
+    padding: 2px 14px;
+    border-radius: 999px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.revelation-nom {
+    margin: 6px 0 14px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Flash blanc et bleu de l'Arcanus */
+.revelation-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, #ffffff 30%, #bfe3ff 70%, #6fbfff);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.revelation-flash.actif {
+    animation: flash 1s ease-out forwards;
+}
+
+@keyframes flash {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Moins de mouvements pour ceux qui l'ont demandé dans leur système */
+@media (prefers-reduced-motion: reduce) {
+    .revelation-rayons,
+    .revelation-aura {
+        animation: none !important;
+    }
+    .revelation-flash.actif {
+        animation-duration: 0.3s;
+    }
+}
