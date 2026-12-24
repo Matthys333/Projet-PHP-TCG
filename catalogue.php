@@ -14,7 +14,9 @@ if (!in_array($rarete, liste_raretes(), true)) {
 }
 
 // Construction de la requête selon les filtres choisis
-$sql = 'SELECT DISTINCT cartes.* FROM cartes
+$sql = 'SELECT DISTINCT cartes.*,
+        FIELD(cartes.rarete, "Arcanus", "Mythicus", "Legendarius", "Eximius", "Rarus", "Insolitus", "Vulgaris") AS rang_rarete
+        FROM cartes
         LEFT JOIN carte_categorie ON carte_categorie.carte_id = cartes.id
         WHERE 1 = 1';
 $types = '';
@@ -35,7 +37,8 @@ if ($rarete !== '') {
     $types .= 's';
     $valeurs[] = $rarete;
 }
-$sql .= ' ORDER BY cartes.nom';
+// Tri : de la plus rare (Arcanus) à la moins rare (Vulgaris), puis par nom
+$sql .= ' ORDER BY rang_rarete, cartes.nom';
 
 $req = mysqli_prepare($db, $sql);
 if ($types !== '') {
