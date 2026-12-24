@@ -105,6 +105,7 @@ require '../includes/header.php';
 ?>
 
 <h1><?= e($titre) ?></h1>
+<?php require '../includes/admin_onglets.php'; ?>
 <a href="cartes.php">← Retour à la liste</a>
 
 <?php foreach ($erreurs as $erreur): ?>

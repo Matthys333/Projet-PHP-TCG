@@ -32,7 +32,7 @@ require '../includes/header.php';
     <h1>Gestion des cartes</h1>
     <a href="carte_form.php" class="btn btn-success">+ Nouvelle carte</a>
 </div>
-<a href="index.php">← Retour à l'administration</a>
+<?php require '../includes/admin_onglets.php'; ?>
 
 <table class="table table-striped align-middle mt-3">
     <thead>

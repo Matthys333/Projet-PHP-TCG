@@ -52,7 +52,7 @@ require '../includes/header.php';
 ?>
 
 <h1>Gestion des catégories</h1>
-<a href="index.php">← Retour à l'administration</a>
+<?php require '../includes/admin_onglets.php'; ?>
 
 <?php if ($erreur !== ''): ?>
     <div class="alert alert-danger mt-3"><?= e($erreur) ?></div>
