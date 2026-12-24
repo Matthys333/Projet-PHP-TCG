@@ -207,12 +207,12 @@ php outils/importer_univers.php "One Piece"
 
 Pour chaque univers, il récupère les 15 personnages les plus populaires, télécharge leur image dans `images/cartes/` et les ajoute à `data/cartes.json`, avec une catégorie au nom de l'univers (donc un booster à thème par univers). Le personnage le plus populaire devient Arcanus, les moins populaires Vulgaris.
 
-- **Animes et mangas** : les personnages viennent de l'API publique d'[AniList](https://anilist.co), triés par nombre de fans.
+- **Animes et mangas** : les personnages viennent de l'API publique d'[AniList](https://anilist.co), triés par nombre de fans. Les personnages qui viennent surtout d'une autre œuvre (caméos) sont écartés automatiquement, et on peut corriger un nom ou mettre les noms dans l'ordre japonais (option `renommer` et `ordre_nom` dans le script).
 - **Jeux et séries** (Gravity Falls, Sonic, Elden Ring, The Last of Us, Wakfu) : les images viennent des wikis Fandom, et la liste des personnages est écrite dans le script, du plus rare au plus commun.
 
 La liste des univers, le nombre de cartes par univers et l'échelle des raretés se règlent en haut du script. Les wikis Fandom refusent parfois les téléchargements trop rapides : le script réessaie, et s'il manque encore des images il suffit de le relancer, il n'ajoute que les cartes manquantes.
 
-Ensuite, pour mettre les nouvelles cartes dans la base : ouvrir à nouveau **install.php**. Il ajoute les cartes de `data/cartes.json` qui ne sont pas encore dans la base, sans toucher aux comptes ni aux collections. Avec Docker, pas besoin de reconstruire : le dossier `images/cartes` est partagé entre la machine et le conteneur (les images envoyées depuis l'administration y sont donc aussi enregistrées, et ne disparaissent plus à la reconstruction).
+Ensuite, pour mettre les nouvelles cartes dans la base : ouvrir à nouveau **install.php**. Il ajoute les cartes de `data/cartes.json` qui ne sont pas encore dans la base, sans toucher aux comptes ni aux collections. Avec Docker, pas besoin de reconstruire : les dossiers `images/cartes` et `data` sont partagés entre la machine et le conteneur (les images envoyées depuis l'administration sont donc enregistrées dans le projet, et ne disparaissent plus à la reconstruction).
 
 Les noms et descriptions sont créés automatiquement (par exemple « Personnage principal de One Piece ») : on peut les modifier dans `data/cartes.json` avant l'import, ou dans l'administration après.
 

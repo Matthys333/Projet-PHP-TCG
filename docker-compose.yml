@@ -16,6 +16,9 @@ services:
       # Les images envoyées depuis l'administration sont enregistrées directement dans le dossier
       # du projet (sinon elles restent dans le conteneur et disparaissent à chaque reconstruction)
       - ./images/cartes:/var/www/html/images/cartes
+      # data/cartes.json est lu par install.php : on le partage aussi (en lecture seule)
+      # pour que les cartes ajoutées par le script soient vues sans reconstruire le site
+      - ./data:/var/www/html/data:ro
     depends_on:
       - db
       - mail

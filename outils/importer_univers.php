@@ -43,7 +43,11 @@ $echelle_raretes = [
 // Les univers.
 // - source "anilist" : animes et mangas. "id" est le numéro de l'œuvre sur anilist.co
 //   (on le voit dans l'adresse : https://anilist.co/manga/30013 → 30013).
-//   Les personnages sont triés automatiquement par nombre de fans.
+//   Les personnages sont triés automatiquement par nombre de fans. Ceux qui viennent surtout
+//   d'une autre œuvre (caméos, narrateur...) sont écartés automatiquement.
+//   Options : 'ordre_nom' => 'asiatique' pour écrire le nom de famille en premier, comme en japonais
+//             et en coréen (Monkey D. Luffy, Cheon Yeo-Un),
+//             'renommer' => ['Nom AniList' => 'Nom sur la carte'] pour corriger un nom.
 // - source "fandom" : wiki Fandom (https://NOM.fandom.com). On donne la liste des personnages,
 //   du plus important au moins important, avec le titre exact de leur page sur le wiki.
 //   Pour afficher un autre nom sur la carte : 'Titre de la page' => 'Nom sur la carte'.
@@ -53,19 +57,21 @@ $univers = [
         'Wendy Corduroy', 'Gideon Gleeful', 'Pacifica Northwest', 'Old Man McGucket', 'Waddles',
         'Robbie Valentino', 'Blendin Blandin', 'Candy Chiu', 'Grenda Grendinator' => 'Grenda',
     ]],
-    ['nom' => 'Nano Machine', 'source' => 'anilist', 'id' => 120980],
-    ['nom' => 'Kaiju N°8', 'source' => 'anilist', 'id' => 153288],
+    ['nom' => 'Nano Machine', 'source' => 'anilist', 'id' => 120980, 'ordre_nom' => 'asiatique', 'renommer' => ['Agui' => 'Ark Wui']],
+    ['nom' => 'Kaiju N°8', 'source' => 'anilist', 'id' => 153288, 'renommer' => [
+        'Kaijuu Kyuu-gou' => 'Kaiju n°9', 'Kaijuu 10-gou' => 'Kaiju n°10',
+    ]],
     ['nom' => 'Overlord', 'source' => 'anilist', 'id' => 20832],
     ['nom' => 'Gachiakuta', 'source' => 'anilist', 'id' => 144946],
     ['nom' => 'Gurren Lagann', 'source' => 'anilist', 'id' => 2001],
     ['nom' => 'Horimiya', 'source' => 'anilist', 'id' => 72451],
-    ['nom' => "Les carnets de l'apothicaire", 'source' => 'anilist', 'id' => 99022],
+    ['nom' => "Les carnets de l'apothicaire", 'source' => 'anilist', 'id' => 99022, 'renommer' => ['Aaduo' => 'Ah-Duo']],
     ['nom' => 'Sonic', 'source' => 'fandom', 'wiki' => 'sonic', 'personnages' => [
         'Sonic the Hedgehog', 'Shadow the Hedgehog', 'Doctor Eggman', 'Miles "Tails" Prower' => 'Tails',
         'Knuckles the Echidna', 'Metal Sonic', 'Silver the Hedgehog', 'Amy Rose', 'Rouge the Bat',
         'Blaze the Cat', 'Chaos', 'E-123 Omega', 'Cream the Rabbit', 'Espio the Chameleon', 'Big the Cat',
     ]],
-    ['nom' => 'One Piece', 'source' => 'anilist', 'id' => 30013],
+    ['nom' => 'One Piece', 'source' => 'anilist', 'id' => 30013, 'ordre_nom' => 'asiatique'],
     ['nom' => 'Elden Ring', 'source' => 'fandom', 'wiki' => 'eldenring', 'personnages' => [
         'Malenia, Blade of Miquella' => 'Malenia', 'Starscourge Radahn' => 'Radahn', 'Ranni the Witch' => 'Ranni',
         'Melina', 'Queen Marika the Eternal' => 'Marika', 'Morgott, the Omen King' => 'Morgott',
@@ -74,13 +80,19 @@ $univers = [
         'Rykard, Lord of Blasphemy' => 'Rykard', 'Alexander, Warrior Jar' => 'Alexander', 'Patches',
         'Sorceress Sellen' => 'Sellen',
     ]],
-    ['nom' => 'Bleach', 'source' => 'anilist', 'id' => 30012],
+    ['nom' => 'Bleach', 'source' => 'anilist', 'id' => 30012, 'renommer' => [
+        'Jirou Sakuranosuke Shunsui Kyouraku' => 'Shunsui Kyouraku',
+    ]],
     ['nom' => 'The Last Of Us', 'source' => 'fandom', 'wiki' => 'thelastofus', 'personnages' => [
         'Ellie Williams' => 'Ellie', 'Joel Miller' => 'Joel', 'Abby Anderson' => 'Abby', 'Tommy Miller' => 'Tommy',
         'Tess Servopoulos' => 'Tess', 'Marlene', 'Riley Abel' => 'Riley', 'Dina', 'Lev', 'Bill', 'Henry', 'Sam',
         'Jesse', 'Yara', 'Owen Moore' => 'Owen',
     ]],
-    ['nom' => 'Tower Of God', 'source' => 'anilist', 'id' => 85143],
+    // Tower Of God : la plupart des noms de la Tour s'écrivent à l'occidentale (Endorsi Jahad, Rak Wraithraiser),
+    // on inverse seulement ceux qui suivent l'ordre coréen
+    ['nom' => 'Tower Of God', 'source' => 'anilist', 'id' => 85143, 'renommer' => [
+        'Aguero Agnis Khun' => 'Khun Aguero Agnis', 'Jin-Seong Ha' => 'Ha Jin-Seong', 'Wangnan Ja' => 'Ja Wangnan',
+    ]],
     ['nom' => 'Wakfu', 'source' => 'fandom', 'wiki' => 'wakfu', 'personnages' => [
         'Yugo', 'Qilby', 'Adamaï', 'Amalia Sheran Sharm' => 'Amalia', 'Evangelyne',
         'Sir Percedal of Sadlygrove' => 'Tristepin Percedal', 'Ruel Stroud', 'Nox', 'Master Goultard' => 'Goultard',
@@ -132,31 +144,77 @@ function telecharger($adresse, $contenu_json = null)
 }
 
 // Personnages d'une œuvre AniList, du plus populaire au moins populaire
-function personnages_anilist($id, $nombre)
+function personnages_anilist($id, $nombre, $ordre_nom = '', $renommer = [])
 {
-    $requete = 'query ($id: Int, $nb: Int) {
+    // On demande plus de personnages que nécessaire, car certains seront écartés.
+    // "relations" : les œuvres liées (anime, suites, films...) et leurs propres œuvres liées,
+    // pour savoir quelles œuvres font partie du même univers.
+    $requete = 'query ($id: Int) {
         Media(id: $id) {
-            characters(sort: FAVOURITES_DESC, perPage: $nb) {
-                edges { role node { name { full } image { large } } }
+            relations { nodes { id relations { nodes { id } } } }
+            characters(sort: FAVOURITES_DESC, perPage: 40) {
+                edges {
+                    role
+                    node {
+                        name { full first middle last }
+                        image { large }
+                        media(sort: POPULARITY_DESC, perPage: 1) { nodes { id } }
+                    }
+                }
             }
         }
     }';
-    $reponse = telecharger('https://graphql.anilist.co', json_encode(['query' => $requete, 'variables' => ['id' => $id, 'nb' => $nombre]]));
+    $reponse = telecharger('https://graphql.anilist.co', json_encode(['query' => $requete, 'variables' => ['id' => $id]]));
     sleep(2); // on reste poli avec l'API
 
     $donnees = json_decode((string) $reponse, true);
     if (!isset($donnees['data']['Media']['characters']['edges'])) {
         return [];
     }
+    $media = $donnees['data']['Media'];
+
+    // Toutes les œuvres du même univers
+    $univers = [$id];
+    foreach ($media['relations']['nodes'] as $liee) {
+        $univers[] = $liee['id'];
+        foreach ($liee['relations']['nodes'] as $liee2) {
+            $univers[] = $liee2['id'];
+        }
+    }
 
     $roles = ['MAIN' => 'Personnage principal', 'SUPPORTING' => 'Personnage secondaire', 'BACKGROUND' => 'Personnage'];
     $personnages = [];
-    foreach ($donnees['data']['Media']['characters']['edges'] as $lien) {
+    foreach ($media['characters']['edges'] as $lien) {
+        $perso = $lien['node'];
+
+        // L'œuvre où le personnage est le plus connu doit faire partie de l'univers
+        // (sinon c'est un caméo, comme un personnage d'une autre série qui apparaît une fois)
+        $oeuvre_principale = isset($perso['media']['nodes'][0]['id']) ? $perso['media']['nodes'][0]['id'] : 0;
+        if (!in_array($oeuvre_principale, $univers, true)) {
+            echo "    - écarté (vient d'une autre œuvre) : {$perso['name']['full']}\n";
+            continue;
+        }
+
+        $nom = $perso['name']['full'];
+        // Ordre asiatique (japonais, coréen) : nom de famille, deuxième prénom, prénom (Monkey D. Luffy)
+        if ($ordre_nom === 'asiatique' && $perso['name']['last'] !== null && $perso['name']['last'] !== '') {
+            $morceaux = [$perso['name']['last'], $perso['name']['middle'], $perso['name']['first']];
+            $nom = trim(implode(' ', array_filter($morceaux, function ($m) {
+                return $m !== null && $m !== '';
+            })));
+        }
+        if (isset($renommer[$perso['name']['full']])) {
+            $nom = $renommer[$perso['name']['full']];
+        }
+
         $personnages[] = [
-            'nom' => $lien['node']['name']['full'],
-            'image' => $lien['node']['image']['large'],
+            'nom' => $nom,
+            'image' => $perso['image']['large'],
             'role' => isset($roles[$lien['role']]) ? $roles[$lien['role']] : 'Personnage',
         ];
+        if (count($personnages) >= $nombre) {
+            break;
+        }
     }
     return $personnages;
 }
@@ -253,7 +311,8 @@ foreach ($univers as $u) {
     echo "== {$u['nom']}\n";
 
     if ($u['source'] === 'anilist') {
-        $personnages = personnages_anilist($u['id'], $nb_cartes_par_univers);
+        $personnages = personnages_anilist($u['id'], $nb_cartes_par_univers,
+            $u['ordre_nom'] ?? '', $u['renommer'] ?? []);
     } else {
         $personnages = personnages_fandom($u['wiki'], array_slice($u['personnages'], 0, $nb_cartes_par_univers, true));
     }

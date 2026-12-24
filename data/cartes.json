@@ -227,7 +227,7 @@
   ]
  },
  {
-  "nom": "Beato",
+  "nom": "Beatrice",
   "description": "Elle est pas commode",
   "rarete": "Rarus",
   "image": "Beato.jpeg",
@@ -236,7 +236,7 @@
   ]
  },
  {
-  "nom": "Dalleux",
+  "nom": "Natsuki Subaru",
   "description": "Le Loli-mancer",
   "rarete": "Insolitus",
   "image": "Dalleux.jpeg",
@@ -660,7 +660,7 @@
   ]
  },
  {
-  "nom": "Yeo-Un Cheon",
+  "nom": "Cheon Yeo-Un",
   "description": "Personnage principal de Nano Machine",
   "rarete": "Arcanus",
   "image": "nano-machine-yeo-un-cheon.png",
@@ -669,7 +669,7 @@
   ]
  },
  {
-  "nom": "Gyeong-Un Mok",
+  "nom": "Mok Gyeong-Un",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Mythicus",
   "image": "nano-machine-gyeong-un-mok.png",
@@ -687,7 +687,7 @@
   ]
  },
  {
-  "nom": "Maeng Seop",
+  "nom": "Seop Maeng",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Legendarius",
   "image": "nano-machine-maeng-seop.png",
@@ -696,7 +696,7 @@
   ]
  },
  {
-  "nom": "Ran-Yeong Mun",
+  "nom": "Mun Ran-Yeong",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Eximius",
   "image": "nano-machine-ran-yeong-mun.jpg",
@@ -705,7 +705,7 @@
   ]
  },
  {
-  "nom": "Mu-Hwa Yeon",
+  "nom": "Yeon Mu-Hwa",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Eximius",
   "image": "nano-machine-mu-hwa-yeon.png",
@@ -714,7 +714,7 @@
   ]
  },
  {
-  "nom": "Sang-Hwa Ho",
+  "nom": "Ho Sang-Hwa",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Rarus",
   "image": "nano-machine-sang-hwa-ho.png",
@@ -732,7 +732,7 @@
   ]
  },
  {
-  "nom": "Yeo-Gun Wang",
+  "nom": "Wang Yeo-Gun",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Rarus",
   "image": "nano-machine-yeo-gun-wang.jpg",
@@ -750,7 +750,7 @@
   ]
  },
  {
-  "nom": "Agui",
+  "nom": "Ark Wui",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Insolitus",
   "image": "nano-machine-agui.jpg",
@@ -768,7 +768,7 @@
   ]
  },
  {
-  "nom": "Ga-Gyeong Jang",
+  "nom": "Jang Ga-Gyeong",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Vulgaris",
   "image": "nano-machine-ga-gyeong-jang.png",
@@ -777,7 +777,7 @@
   ]
  },
  {
-  "nom": "Wang-Heul Go",
+  "nom": "Go Wang-Heul",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Vulgaris",
   "image": "nano-machine-wang-heul-go.png",
@@ -786,7 +786,7 @@
   ]
  },
  {
-  "nom": "Yeon Hwa",
+  "nom": "Hwa Yeon",
   "description": "Personnage secondaire de Nano Machine",
   "rarete": "Vulgaris",
   "image": "nano-machine-yeon-hwa.png",
@@ -867,7 +867,7 @@
   ]
  },
  {
-  "nom": "Kaijuu Kyuu-gou",
+  "nom": "Kaiju n°9",
   "description": "Personnage secondaire de Kaiju N°8",
   "rarete": "Rarus",
   "image": "kaiju-n-8-kaijuu-kyuu-gou.jpg",
@@ -894,7 +894,7 @@
   ]
  },
  {
-  "nom": "Kaijuu 10-gou",
+  "nom": "Kaiju n°10",
   "description": "Personnage secondaire de Kaiju N°8",
   "rarete": "Insolitus",
   "image": "kaiju-n-8-kaijuu-10-gou.png",
@@ -1115,7 +1115,7 @@
   "rarete": "Eximius",
   "image": "gachiakuta-rakurou-hizutome.png",
   "categories": [
-   "Gachiakuta"
+   "Shangri-La Frontier"
   ]
  },
  {
@@ -1124,7 +1124,7 @@
   "rarete": "Rarus",
   "image": "gachiakuta-falco-grice.jpg",
   "categories": [
-   "Gachiakuta"
+   "Attack On Titants"
   ]
  },
  {
@@ -1132,15 +1132,6 @@
   "description": "Personnage secondaire de Gachiakuta",
   "rarete": "Rarus",
   "image": "gachiakuta-jabber-wonger.png",
-  "categories": [
-   "Gachiakuta"
-  ]
- },
- {
-  "nom": "Excalibur",
-  "description": "Personnage de Gachiakuta",
-  "rarete": "Rarus",
-  "image": "gachiakuta-excalibur.jpg",
   "categories": [
    "Gachiakuta"
   ]
@@ -1231,15 +1222,6 @@
   "description": "Personnage principal de Gurren Lagann",
   "rarete": "Legendarius",
   "image": "gurren-lagann-nia-teppelin.png",
-  "categories": [
-   "Gurren Lagann"
-  ]
- },
- {
-  "nom": "Narrator",
-  "description": "Personnage secondaire de Gurren Lagann",
-  "rarete": "Eximius",
-  "image": "gurren-lagann-narrator.jpg",
   "categories": [
    "Gurren Lagann"
   ]
@@ -1533,10 +1515,10 @@
   ]
  },
  {
-  "nom": "Aaduo",
+  "nom": "Ah-Duo",
   "description": "Personnage secondaire de Les carnets de l'apothicaire",
   "rarete": "Rarus",
-  "image": "les-carnets-de-l-apothicaire-aaduo.jpg",
+  "image": "carte_6b2c0cf50af7a.png",
   "categories": [
    "Les carnets de l'apothicaire"
   ]
@@ -1650,7 +1632,7 @@
   ]
  },
  {
-  "nom": "Luffy Monkey",
+  "nom": "Monkey D. Luffy",
   "description": "Personnage principal de One Piece",
   "rarete": "Arcanus",
   "image": "one-piece-luffy-monkey.png",
@@ -1659,7 +1641,7 @@
   ]
  },
  {
-  "nom": "Zoro Roronoa",
+  "nom": "Roronoa Zoro",
   "description": "Personnage principal de One Piece",
   "rarete": "Mythicus",
   "image": "one-piece-zoro-roronoa.png",
@@ -1677,7 +1659,7 @@
   ]
  },
  {
-  "nom": "Robin Nico",
+  "nom": "Nico Robin",
   "description": "Personnage principal de One Piece",
   "rarete": "Legendarius",
   "image": "one-piece-robin-nico.png",
@@ -1686,7 +1668,7 @@
   ]
  },
  {
-  "nom": "Law Trafalgar",
+  "nom": "Trafalgar Law",
   "description": "Personnage secondaire de One Piece",
   "rarete": "Eximius",
   "image": "one-piece-law-trafalgar.jpg",
@@ -1704,7 +1686,7 @@
   ]
  },
  {
-  "nom": "Ace Portgas",
+  "nom": "Portgas D. Ace",
   "description": "Personnage secondaire de One Piece",
   "rarete": "Rarus",
   "image": "one-piece-ace-portgas.jpg",
@@ -1713,7 +1695,7 @@
   ]
  },
  {
-  "nom": "Chopper Tony Tony",
+  "nom": "Tony Tony Chopper",
   "description": "Personnage principal de One Piece",
   "rarete": "Rarus",
   "image": "one-piece-chopper-tony-tony.jpg",
@@ -1749,7 +1731,7 @@
   ]
  },
  {
-  "nom": "Hancock Boa",
+  "nom": "Boa Hancock",
   "description": "Personnage secondaire de One Piece",
   "rarete": "Insolitus",
   "image": "one-piece-hancock-boa.png",
@@ -1758,7 +1740,7 @@
   ]
  },
  {
-  "nom": "Doflamingo Donquixote",
+  "nom": "Donquixote Doflamingo",
   "description": "Personnage secondaire de One Piece",
   "rarete": "Vulgaris",
   "image": "one-piece-doflamingo-donquixote.jpg",
@@ -1767,7 +1749,7 @@
   ]
  },
  {
-  "nom": "Newgate Edward",
+  "nom": "Edward Newgate",
   "description": "Personnage secondaire de One Piece",
   "rarete": "Vulgaris",
   "image": "one-piece-newgate-edward.jpg",
@@ -1938,7 +1920,7 @@
   ]
  },
  {
-  "nom": "Jirou Sakuranosuke Shunsui Kyouraku",
+  "nom": "Shunsui Kyouraku",
   "description": "Personnage secondaire de Bleach",
   "rarete": "Insolitus",
   "image": "bleach-jirou-sakuranosuke-shunsui-kyouraku.jpg",
@@ -2037,7 +2019,7 @@
   ]
  },
  {
-  "nom": "Aguero Agnis Khun",
+  "nom": "Khun Aguero Agnis",
   "description": "Personnage principal de Tower Of God",
   "rarete": "Arcanus",
   "image": "tower-of-god-aguero-agnis-khun.png",
@@ -2145,7 +2127,7 @@
   ]
  },
  {
-  "nom": "Wangnan Ja",
+  "nom": "Ja Wangnan",
   "description": "Personnage secondaire de Tower Of God",
   "rarete": "Vulgaris",
   "image": "tower-of-god-wangnan-ja.jpg",
@@ -2154,7 +2136,7 @@
   ]
  },
  {
-  "nom": "Jin-Seong Ha",
+  "nom": "Ha Jin-Seong",
   "description": "Personnage secondaire de Tower Of God",
   "rarete": "Vulgaris",
   "image": "tower-of-god-jin-seong-ha.png",
@@ -2710,6 +2692,42 @@
   "categories": [
    "Anime / Jeu vidéo",
    "Tensura"
+  ]
+ },
+ {
+  "nom": "Dear Santa",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-dear-santa.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "August Stilza",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-august-stilza.png",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Zodyl Typhon",
+  "description": "Personnage secondaire de Gachiakuta",
+  "rarete": "Vulgaris",
+  "image": "gachiakuta-zodyl-typhon.jpg",
+  "categories": [
+   "Gachiakuta"
+  ]
+ },
+ {
+  "nom": "Darry Adai",
+  "description": "Personnage secondaire de Gurren Lagann",
+  "rarete": "Vulgaris",
+  "image": "gurren-lagann-darry-adai.jpg",
+  "categories": [
+   "Gurren Lagann"
   ]
  }
 ]
