@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $carte_offerte_id = (int) ($_POST['carte_offerte_id'] ?? 0);
         $carte_demandee_id = (int) ($_POST['carte_demandee_id'] ?? 0);
 
-        if ($destinataire_id === $user_id) {
+        if ($destinataire_id === $user_id || $destinataire_id === id_reserve($db)) {
             message_flash('Tu ne peux pas échanger avec toi-même.', 'danger');
         } elseif (quantite_possedee($db, $user_id, $carte_offerte_id) < 1) {
             message_flash('Tu ne possèdes pas la carte proposée.', 'danger');
@@ -39,12 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_execute($req);
         $echange = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
 
-        // Chacun doit encore avoir sa carte : sinon on annule tout (rollback)
-        if ($echange
-            && retirer_carte($db, $echange['proposeur_id'], $echange['carte_offerte_id'])
-            && retirer_carte($db, $user_id, $echange['carte_demandee_id'])) {
-            ajouter_carte($db, $user_id, $echange['carte_offerte_id']);
-            ajouter_carte($db, $echange['proposeur_id'], $echange['carte_demandee_id']);
+        // Chacun doit encore avoir sa carte : sinon on annule tout (rollback).
+        // Les exemplaires échangés gardent leur numéro.
+        $exemplaire_offert = $echange ? retirer_carte($db, $echange['proposeur_id'], $echange['carte_offerte_id']) : false;
+        $exemplaire_demande = $exemplaire_offert !== false ? retirer_carte($db, $user_id, $echange['carte_demandee_id']) : false;
+        if ($exemplaire_offert !== false && $exemplaire_demande !== false) {
+            ajouter_carte($db, $user_id, $echange['carte_offerte_id'], $exemplaire_offert);
+            ajouter_carte($db, $echange['proposeur_id'], $echange['carte_demandee_id'], $exemplaire_demande);
             $req = mysqli_prepare($db, "UPDATE echanges SET statut = 'accepte' WHERE id = ?");
             mysqli_stmt_bind_param($req, 'i', $echange_id);
             mysqli_stmt_execute($req);
@@ -116,7 +117,7 @@ $mes_cartes = [];
 $ses_cartes = [];
 $joueur_choisi = (int) ($_GET['joueur'] ?? 0);
 if ($onglet === 'proposer') {
-    $req = mysqli_prepare($db, 'SELECT id, pseudo FROM users WHERE id <> ? ORDER BY pseudo');
+    $req = mysqli_prepare($db, "SELECT id, pseudo FROM users WHERE id <> ? AND role <> 'reserve' ORDER BY pseudo");
     mysqli_stmt_bind_param($req, 'i', $user_id);
     mysqli_stmt_execute($req);
     $joueurs = mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);

@@ -33,6 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erreur = 'Ce pseudo ou cet email est déjà utilisé.';
             }
         }
+    } elseif ($id === id_reserve($db)) {
+        $erreur = 'Le compte Réserve ne peut pas être modifié ni supprimé.';
     } elseif ($id === (int) $_SESSION['user_id']) {
         // On évite qu'un admin se retire ses propres droits ou se supprime ici
         $erreur = 'Vous ne pouvez pas modifier ou supprimer votre propre compte ici (utilisez « Mon compte »).';
@@ -44,10 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         message_flash('Rôle modifié.');
         rediriger('utilisateurs.php');
     } elseif ($action === 'supprimer') {
-        $req = mysqli_prepare($db, 'DELETE FROM users WHERE id = ?');
-        mysqli_stmt_bind_param($req, 'i', $id);
-        mysqli_stmt_execute($req);
-        message_flash('Utilisateur supprimé.');
+        supprimer_compte($db, $id); // ses cartes partent dans la Réserve
+        message_flash('Utilisateur supprimé, ses cartes sont dans la Réserve.');
         rediriger('utilisateurs.php');
     }
 }
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $users = mysqli_fetch_all(mysqli_query($db, 'SELECT users.id, users.pseudo, users.email, users.role, users.date_inscription,
         COALESCE(SUM(collection.quantite), 0) AS nb_cartes
     FROM users LEFT JOIN collection ON collection.user_id = users.id
-    GROUP BY users.id ORDER BY users.date_inscription DESC'), MYSQLI_ASSOC);
+    GROUP BY users.id ORDER BY users.role = \'reserve\' DESC, users.date_inscription DESC'), MYSQLI_ASSOC);
 
 $titre = 'Gestion des utilisateurs';
 $racine = '../';
@@ -95,6 +95,11 @@ require '../includes/header.php';
             <td><?= e($u['email']) ?></td>
             <td><?= date('d/m/Y', strtotime($u['date_inscription'])) ?></td>
             <td><?= $u['nb_cartes'] ?></td>
+            <?php if ($u['role'] === 'reserve'): ?>
+            <!-- Le compte Réserve garde les cartes recyclées : ce n'est pas un joueur, on ne peut ni le modifier ni le supprimer -->
+            <td><span class="badge text-bg-info">Réserve</span></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="cartes_joueurs.php?joueur=<?= $u['id'] ?>">Voir ses cartes</a></td>
+            <?php else: ?>
             <td>
                 <form method="post" class="d-flex gap-2">
                     <input type="hidden" name="action" value="role">
@@ -113,6 +118,7 @@ require '../includes/header.php';
                     <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
                 </form>
             </td>
+            <?php endif; ?>
         </tr>
     <?php endforeach; ?>
     </tbody>

@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     mysqli_stmt_execute($req);
     $user = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
 
-    if ($user && password_verify($mdp, $user['mot_de_passe'])) {
+    if ($user && $user['role'] !== 'reserve' && password_verify($mdp, $user['mot_de_passe'])) {
         // Nouvel identifiant de session (évite le vol de session)
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['id'];

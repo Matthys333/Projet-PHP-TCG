@@ -1579,3 +1579,21 @@ body.sans-defilement {
         animation-duration: 0.3s;
     }
 }
+
+/* Numéro de l'exemplaire (n°2 = 2e exemplaire de cette carte sorti dans le jeu), en haut à droite */
+.carte-face .carte-numero {
+    position: absolute;
+    top: 4.5cqw;
+    right: 5cqw;
+    padding: 0.6cqw 2.6cqw;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--c1, #fff);
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 5cqw;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    z-index: 4;
+}

@@ -49,11 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($quantite === false || $quantite < 1 || $quantite > $quantite_max) {
         $erreur = 'La quantité doit être un nombre entier entre 1 et ' . $quantite_max . '.';
     } elseif ($action === 'ajouter') {
-        $req = mysqli_prepare($db, 'INSERT INTO collection (user_id, carte_id, quantite) VALUES (?, ?, ?)
-                                    ON DUPLICATE KEY UPDATE quantite = quantite + ?');
-        mysqli_stmt_bind_param($req, 'iiii', $joueur_id, $carte_id, $quantite, $quantite);
-        mysqli_stmt_execute($req);
-        message_flash($quantite . ' × « ' . $nom . ' » ajoutée(s) à ' . $pseudo . '.');
+        // Ce sont de nouveaux exemplaires : chacun reçoit le prochain numéro de la carte
+        $numeros = [];
+        for ($i = 0; $i < $quantite; $i++) {
+            $numeros[] = 'n°' . ajouter_carte($db, $joueur_id, $carte_id);
+        }
+        message_flash($quantite . ' × « ' . $nom . ' » ajoutée(s) à ' . $pseudo . ' (' . implode(', ', $numeros) . ').');
         rediriger('cartes_joueurs.php?joueur=' . $joueur_id);
     } elseif ($action === 'transferer' || $action === 'retirer') {
         $destinataire_id = (int) ($_POST['destinataire'] ?? 0);
@@ -64,31 +65,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'transferer' && $destinataire_id === $joueur_id) {
             $erreur = 'Le compte qui reçoit doit être différent.';
         } else {
-            // Transaction : on retire puis on ajoute, tout ou rien
+            // Transaction : on retire puis on ajoute, tout ou rien.
+            // Les exemplaires transférés gardent leur numéro, les exemplaires retirés sont détruits.
             mysqli_begin_transaction($db);
-            $req = mysqli_prepare($db, 'UPDATE collection SET quantite = quantite - ?
-                                        WHERE user_id = ? AND carte_id = ? AND quantite >= ?');
-            mysqli_stmt_bind_param($req, 'iiii', $quantite, $joueur_id, $carte_id, $quantite);
-            mysqli_stmt_execute($req);
-
-            if (mysqli_stmt_affected_rows($req) !== 1) {
+            if (quantite_possedee($db, $joueur_id, $carte_id) < $quantite) {
                 mysqli_rollback($db);
                 $erreur = $pseudo . ' n\'a pas ' . $quantite . ' exemplaire(s) de « ' . $nom . ' ».';
             } else {
-                $req = mysqli_prepare($db, 'DELETE FROM collection WHERE user_id = ? AND carte_id = ? AND quantite <= 0');
-                mysqli_stmt_bind_param($req, 'ii', $joueur_id, $carte_id);
-                mysqli_stmt_execute($req);
-
-                if ($action === 'transferer') {
-                    $req = mysqli_prepare($db, 'INSERT INTO collection (user_id, carte_id, quantite) VALUES (?, ?, ?)
-                                                ON DUPLICATE KEY UPDATE quantite = quantite + ?');
-                    mysqli_stmt_bind_param($req, 'iiii', $destinataire_id, $carte_id, $quantite, $quantite);
-                    mysqli_stmt_execute($req);
-                    message_flash($quantite . ' × « ' . $nom . ' » transférée(s) de ' . $pseudo . ' à ' . $destinataire . '.');
-                } else {
-                    message_flash($quantite . ' × « ' . $nom . ' » retirée(s) à ' . $pseudo . '.');
+                $numeros = [];
+                for ($i = 0; $i < $quantite; $i++) {
+                    $exemplaire_id = retirer_carte($db, $joueur_id, $carte_id);
+                    if ($action === 'transferer') {
+                        $numeros[] = 'n°' . ajouter_carte($db, $destinataire_id, $carte_id, (int) $exemplaire_id);
+                    } elseif ($joueur_id !== id_reserve($db)) {
+                        envoyer_en_reserve($db, $carte_id, (int) $exemplaire_id); // retirés à un joueur → Réserve
+                    } elseif ($exemplaire_id) {
+                        // retirés à la Réserve elle-même : l'exemplaire est détruit
+                        $req = mysqli_prepare($db, 'DELETE FROM exemplaires WHERE id = ?');
+                        mysqli_stmt_bind_param($req, 'i', $exemplaire_id);
+                        mysqli_stmt_execute($req);
+                    }
                 }
                 mysqli_commit($db);
+                if ($action === 'transferer') {
+                    message_flash($quantite . ' × « ' . $nom . ' » transférée(s) de ' . $pseudo . ' à ' . $destinataire
+                        . ' (' . implode(', ', $numeros) . ').');
+                } else {
+                    message_flash($quantite . ' × « ' . $nom . ' » retirée(s) à ' . $pseudo
+                        . ($joueur_id !== id_reserve($db) ? ' (placée(s) dans la Réserve).' : ' (détruite(s)).'));
+                }
                 rediriger('cartes_joueurs.php?joueur=' . $joueur_id);
             }
         }
@@ -98,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Tous les comptes (pour les listes de choix)
-$joueurs = mysqli_fetch_all(mysqli_query($db, 'SELECT id, pseudo, role FROM users ORDER BY pseudo'), MYSQLI_ASSOC);
+$joueurs = mysqli_fetch_all(mysqli_query($db, "SELECT id, pseudo, role FROM users ORDER BY role = 'reserve' DESC, pseudo"), MYSQLI_ASSOC);
 
 // Toutes les cartes, pour la liste de recherche du formulaire d'ajout
 $toutes_cartes = mysqli_fetch_all(mysqli_query($db, 'SELECT cartes.id, cartes.nom, cartes.rarete,
@@ -139,7 +144,7 @@ require '../includes/header.php';
             <option value="0">— Choisir un joueur —</option>
             <?php foreach ($joueurs as $j): ?>
                 <option value="<?= $j['id'] ?>" <?= (int) $j['id'] === $joueur_id ? 'selected' : '' ?>>
-                    <?= e($j['pseudo']) ?><?= $j['role'] === 'admin' ? ' (admin)' : '' ?>
+                    <?= e($j['pseudo']) ?><?= $j['role'] === 'admin' ? ' (admin)' : '' ?><?= $j['role'] === 'reserve' ? ' (cartes recyclées)' : '' ?>
                 </option>
             <?php endforeach; ?>
         </select>
@@ -182,7 +187,13 @@ require '../includes/header.php';
                 <tr>
                     <td><a href="../carte.php?id=<?= $c['id'] ?>"><?= e($c['nom']) ?></a></td>
                     <td><span class="tag-rarete r-<?= e(strtolower($c['rarete'])) ?>"><?= e($c['rarete']) ?></span></td>
-                    <td class="text-end"><strong><?= $c['quantite'] ?></strong></td>
+                    <td class="text-end">
+                        <strong><?= $c['quantite'] ?></strong>
+                        <?php $numeros = mes_numeros($db, $joueur_id, $c['id']); ?>
+                        <?php if (count($numeros) > 0): ?>
+                            <br><small class="text-body-secondary">n°<?= implode(', n°', $numeros) ?></small>
+                        <?php endif; ?>
+                    </td>
                     <td>
                         <form method="post" class="d-flex flex-wrap gap-2">
                             <input type="hidden" name="joueur" value="<?= $joueur_id ?>">

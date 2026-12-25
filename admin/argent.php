@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = 'Le montant doit être un nombre entier entre 0 et ' . nombre($solde_max) . '.';
     } elseif ($operation === 'tout_le_monde') {
         // Ajouter le même montant à tous les participants
-        $req = mysqli_prepare($db, 'UPDATE users SET octets = LEAST(octets + ?, ?)');
+        $req = mysqli_prepare($db, "UPDATE users SET octets = LEAST(octets + ?, ?) WHERE role <> 'reserve'");
         mysqli_stmt_bind_param($req, 'ii', $montant, $solde_max);
         mysqli_stmt_execute($req);
         message_flash('+' . nombre($montant) . ' Octets donnés à tous les participants.');
@@ -56,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Recherche d'un participant par pseudo
 $recherche = trim($_GET['recherche'] ?? '');
+// La Réserve est affichée aussi, mais elle ne compte pas parmi les participants (total, don à tout le monde)
 $sql = 'SELECT id, pseudo, role, octets FROM users';
 if ($recherche !== '') {
     $sql .= ' WHERE pseudo LIKE ?';
@@ -69,7 +70,7 @@ if ($recherche !== '') {
 mysqli_stmt_execute($req);
 $joueurs = mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
 
-$stats = mysqli_fetch_assoc(mysqli_query($db, 'SELECT COUNT(*) AS nb, COALESCE(SUM(octets), 0) AS total FROM users'));
+$stats = mysqli_fetch_assoc(mysqli_query($db, "SELECT COUNT(*) AS nb, COALESCE(SUM(octets), 0) AS total FROM users WHERE role <> 'reserve'"));
 
 $titre = 'Gestion de l\'argent';
 $racine = '../';
@@ -124,7 +125,15 @@ require '../includes/header.php';
                     <span class="badge text-bg-secondary">vous</span>
                 <?php endif; ?>
             </td>
-            <td><?= $j['role'] === 'admin' ? '<span class="badge text-bg-warning">Admin</span>' : 'Joueur' ?></td>
+            <td>
+                <?php if ($j['role'] === 'admin'): ?>
+                    <span class="badge text-bg-warning">Admin</span>
+                <?php elseif ($j['role'] === 'reserve'): ?>
+                    <span class="badge text-bg-info">Réserve</span>
+                <?php else: ?>
+                    Joueur
+                <?php endif; ?>
+            </td>
             <td class="text-end"><strong><?= nombre($j['octets']) ?></strong> Octets</td>
             <td>
                 <form method="post" class="d-flex flex-wrap gap-2">

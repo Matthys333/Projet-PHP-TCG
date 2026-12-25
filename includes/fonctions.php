@@ -97,6 +97,10 @@ function face_carte($carte, $lien = '', $cachee = false, $etiquette = '')
     $html .= '<span class="carte-ombre"></span><span class="carte-holo"></span><span class="carte-reflet"></span>';
     $html .= '<span class="carte-haut"><span class="carte-code">' . e(code_rarete($carte['rarete'])) . '</span>';
     $html .= '<span class="carte-rarete">' . e($carte['rarete']) . '</span></span>';
+    if (!empty($carte['numero'])) {
+        // numéro de l'exemplaire (ex : n°2 = 2e exemplaire de cette carte sorti dans le jeu)
+        $html .= '<span class="carte-numero">n°' . (int) $carte['numero'] . '</span>';
+    }
     $html .= '<span class="carte-bas">';
     if ($etiquette !== '') {
         $html .= '<span class="carte-etiquette">' . e($etiquette) . '</span>';
@@ -177,16 +181,57 @@ function gagner($db, $user_id, $montant)
     mysqli_stmt_execute($req);
 }
 
-// Ajouter un exemplaire d'une carte dans la collection d'un joueur
-function ajouter_carte($db, $user_id, $carte_id)
+// ---------- Exemplaires numérotés ----------
+// Chaque exemplaire d'une carte a un numéro : le 1er exemplaire de la carte X sorti dans le jeu
+// (tous joueurs confondus) est le n°1, le suivant le n°2, etc. L'exemplaire garde son numéro
+// quand il change de propriétaire (échange, marché, transfert par un admin).
+// La table "collection" garde le nombre d'exemplaires de chaque carte par joueur,
+// la table "exemplaires" garde le numéro et le propriétaire de chaque exemplaire.
+
+// Prochain numéro d'une carte. LAST_INSERT_ID(valeur) permet de lire le nouveau numéro
+// dans la même requête : deux joueurs qui tirent la même carte en même temps
+// ne peuvent pas recevoir le même numéro.
+function nouveau_numero($db, $carte_id)
 {
+    $req = mysqli_prepare($db, 'UPDATE cartes SET dernier_numero = LAST_INSERT_ID(dernier_numero + 1) WHERE id = ?');
+    mysqli_stmt_bind_param($req, 'i', $carte_id);
+    mysqli_stmt_execute($req);
+    return (int) mysqli_insert_id($db);
+}
+
+// Ajouter un exemplaire d'une carte dans la collection d'un joueur. Retourne son numéro.
+//   $exemplaire_id = 0 : c'est un NOUVEL exemplaire (booster, boutique, admin) → il reçoit le prochain numéro
+//   $exemplaire_id > 0 : c'est un exemplaire qui existe déjà (échange, marché) → il garde son numéro
+function ajouter_carte($db, $user_id, $carte_id, $exemplaire_id = 0)
+{
+    if ($exemplaire_id > 0) {
+        $req = mysqli_prepare($db, 'UPDATE exemplaires SET user_id = ? WHERE id = ?');
+        mysqli_stmt_bind_param($req, 'ii', $user_id, $exemplaire_id);
+        mysqli_stmt_execute($req);
+        $req = mysqli_prepare($db, 'SELECT numero FROM exemplaires WHERE id = ?');
+        mysqli_stmt_bind_param($req, 'i', $exemplaire_id);
+        mysqli_stmt_execute($req);
+        $numero = (int) mysqli_fetch_assoc(mysqli_stmt_get_result($req))['numero'];
+    } else {
+        $numero = nouveau_numero($db, $carte_id);
+        $req = mysqli_prepare($db, 'INSERT INTO exemplaires (carte_id, numero, user_id) VALUES (?, ?, ?)');
+        mysqli_stmt_bind_param($req, 'iii', $carte_id, $numero, $user_id);
+        mysqli_stmt_execute($req);
+    }
+
     $req = mysqli_prepare($db, 'INSERT INTO collection (user_id, carte_id, quantite) VALUES (?, ?, 1)
                                 ON DUPLICATE KEY UPDATE quantite = quantite + 1');
     mysqli_stmt_bind_param($req, 'ii', $user_id, $carte_id);
     mysqli_stmt_execute($req);
+    return $numero;
 }
 
-// Retirer un exemplaire d'une carte. Retourne false si le joueur ne l'a pas.
+// Retirer un exemplaire d'une carte de la collection d'un joueur.
+// On retire l'exemplaire qui a le plus grand numéro (le joueur garde ses plus petits numéros).
+// Retourne l'id de l'exemplaire retiré (qui n'a plus de propriétaire : on peut le donner
+// à quelqu'un d'autre avec ajouter_carte() ou le mettre dans la Réserve avec envoyer_en_reserve()),
+// 0 si le joueur avait la carte mais sans exemplaire numéroté (très ancienne carte),
+// ou false si le joueur n'a pas la carte. Attention : tester avec !== false, car 0 est possible.
 function retirer_carte($db, $user_id, $carte_id)
 {
     $req = mysqli_prepare($db, 'UPDATE collection SET quantite = quantite - 1 WHERE user_id = ? AND carte_id = ? AND quantite >= 1');
@@ -198,7 +243,85 @@ function retirer_carte($db, $user_id, $carte_id)
     $req = mysqli_prepare($db, 'DELETE FROM collection WHERE user_id = ? AND carte_id = ? AND quantite <= 0');
     mysqli_stmt_bind_param($req, 'ii', $user_id, $carte_id);
     mysqli_stmt_execute($req);
-    return true;
+
+    $req = mysqli_prepare($db, 'SELECT id FROM exemplaires WHERE user_id = ? AND carte_id = ? ORDER BY numero DESC LIMIT 1');
+    mysqli_stmt_bind_param($req, 'ii', $user_id, $carte_id);
+    mysqli_stmt_execute($req);
+    $exemplaire = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
+    if (!$exemplaire) {
+        return 0;
+    }
+    $req = mysqli_prepare($db, 'UPDATE exemplaires SET user_id = NULL WHERE id = ?');
+    mysqli_stmt_bind_param($req, 'i', $exemplaire['id']);
+    mysqli_stmt_execute($req);
+    return (int) $exemplaire['id'];
+}
+
+// Id du compte « Réserve » (créé par install.php), qui garde les exemplaires recyclés
+function id_reserve($db)
+{
+    $ligne = mysqli_fetch_assoc(mysqli_query($db, "SELECT id FROM users WHERE role = 'reserve' LIMIT 1"));
+    return $ligne ? (int) $ligne['id'] : 0;
+}
+
+// Mettre un exemplaire qui n'a plus de propriétaire dans la Réserve (recyclage, retrait par un admin).
+// Le numéro n'est donc jamais perdu.
+function envoyer_en_reserve($db, $carte_id, $exemplaire_id)
+{
+    $id_reserve = id_reserve($db);
+    if ($exemplaire_id > 0 && $id_reserve > 0) {
+        ajouter_carte($db, $id_reserve, $carte_id, $exemplaire_id);
+    }
+}
+
+// Supprimer un compte. Avant, toutes ses cartes (collection + cartes en vente au marché)
+// partent dans la Réserve avec leur numéro. Le reste (ventes, échanges...) est supprimé
+// automatiquement avec le compte (ON DELETE CASCADE).
+function supprimer_compte($db, $user_id)
+{
+    $id_reserve = id_reserve($db);
+    mysqli_begin_transaction($db);
+
+    if ($id_reserve > 0 && $id_reserve !== (int) $user_id) {
+        // 1. Les cartes de sa collection
+        $req = mysqli_prepare($db, 'SELECT carte_id, quantite FROM collection WHERE user_id = ?');
+        mysqli_stmt_bind_param($req, 'i', $user_id);
+        mysqli_stmt_execute($req);
+        $sa_collection = mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
+        $req = mysqli_prepare($db, 'INSERT INTO collection (user_id, carte_id, quantite) VALUES (?, ?, ?)
+                                    ON DUPLICATE KEY UPDATE quantite = quantite + ?');
+        foreach ($sa_collection as $ligne) {
+            mysqli_stmt_bind_param($req, 'iiii', $id_reserve, $ligne['carte_id'], $ligne['quantite'], $ligne['quantite']);
+            mysqli_stmt_execute($req);
+        }
+        $req = mysqli_prepare($db, 'UPDATE exemplaires SET user_id = ? WHERE user_id = ?');
+        mysqli_stmt_bind_param($req, 'ii', $id_reserve, $user_id);
+        mysqli_stmt_execute($req);
+
+        // 2. Les cartes qu'il avait mises en vente au marché
+        $req = mysqli_prepare($db, 'SELECT carte_id, exemplaire_id FROM ventes WHERE vendeur_id = ?');
+        mysqli_stmt_bind_param($req, 'i', $user_id);
+        mysqli_stmt_execute($req);
+        foreach (mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC) as $vente) {
+            if ($vente['exemplaire_id'] !== null) {
+                ajouter_carte($db, $id_reserve, $vente['carte_id'], (int) $vente['exemplaire_id']);
+            }
+        }
+    }
+
+    $req = mysqli_prepare($db, 'DELETE FROM users WHERE id = ?');
+    mysqli_stmt_bind_param($req, 'i', $user_id);
+    mysqli_stmt_execute($req);
+    mysqli_commit($db);
+}
+
+// Numéros des exemplaires d'une carte que possède un joueur (du plus petit au plus grand)
+function mes_numeros($db, $user_id, $carte_id)
+{
+    $req = mysqli_prepare($db, 'SELECT numero FROM exemplaires WHERE user_id = ? AND carte_id = ? ORDER BY numero');
+    mysqli_stmt_bind_param($req, 'ii', $user_id, $carte_id);
+    mysqli_stmt_execute($req);
+    return array_column(mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC), 'numero');
 }
 
 // Combien d'exemplaires d'une carte le joueur possède
@@ -390,7 +513,7 @@ function ouvrir_booster($db, $user_id, $nb, $categorie_id, $rarete_garantie)
             $meilleur_rang = $rang_obtenu;
         }
 
-        ajouter_carte($db, $user_id, $carte['id']);
+        $carte['numero'] = ajouter_carte($db, $user_id, $carte['id']);
 
         $req = mysqli_prepare($db, 'INSERT INTO tirages (user_id, carte_id) VALUES (?, ?)');
         mysqli_stmt_bind_param($req, 'ii', $user_id, $carte['id']);
@@ -455,6 +578,7 @@ function classement_joueurs($db)
             FROM users
             LEFT JOIN collection ON collection.user_id = users.id
             LEFT JOIN cartes ON cartes.id = collection.carte_id
+            WHERE users.role <> 'reserve'
             GROUP BY users.id, users.pseudo
             ORDER BY points DESC, nb_cartes DESC, users.id ASC";
     return mysqli_fetch_all(mysqli_query($db, $sql), MYSQLI_ASSOC);

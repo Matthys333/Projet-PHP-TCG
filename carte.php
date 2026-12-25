@@ -34,10 +34,13 @@ if (est_connecte()) {
     if ($ligne) {
         $ma_quantite = $ligne['quantite'];
     }
+    // Numéros de mes exemplaires (n°1 = 1er exemplaire de cette carte sorti dans le jeu)
+    $mes_numeros = mes_numeros($db, $_SESSION['user_id'], $id);
 }
 
 // Combien de joueurs possèdent cette carte ?
-$req = mysqli_prepare($db, 'SELECT COUNT(*) AS nb FROM collection WHERE carte_id = ?');
+$req = mysqli_prepare($db, "SELECT COUNT(*) AS nb FROM collection INNER JOIN users ON users.id = collection.user_id
+    WHERE collection.carte_id = ? AND users.role <> 'reserve'");
 mysqli_stmt_bind_param($req, 'i', $id);
 mysqli_stmt_execute($req);
 $nb_possesseurs = mysqli_fetch_assoc(mysqli_stmt_get_result($req))['nb'];
@@ -54,7 +57,7 @@ require 'includes/header.php';
         <div class="carte-grande"><?= face_carte($carte) ?></div>
     </div>
     <div class="col-md-7">
-        <p class="sur-titre">Carte n°<?= $carte['id'] ?></p>
+        <p class="sur-titre"><?= nombre($carte['dernier_numero']) ?> exemplaire(s) sorti(s) dans le jeu</p>
         <h1 class="grand-titre" style="font-size: clamp(2.5rem, 6vw, 4.5rem);"><?= e($carte['nom']) ?></h1>
         <p><?= badge_rarete($carte['rarete']) ?></p>
 
@@ -75,7 +78,8 @@ require 'includes/header.php';
         <ul class="list-unstyled">
             <li>👥 Possédée par <strong><?= $nb_possesseurs ?></strong> joueur(s)</li>
             <?php if (est_connecte()): ?>
-                <li>🃏 Vous en avez <strong><?= $ma_quantite ?></strong> exemplaire(s)</li>
+                <li>🃏 Vous en avez <strong><?= $ma_quantite ?></strong> exemplaire(s)<?php if (count($mes_numeros) > 0): ?>
+                    : <strong>n°<?= implode(', n°', $mes_numeros) ?></strong><?php endif; ?></li>
             <?php endif; ?>
         </ul>
 

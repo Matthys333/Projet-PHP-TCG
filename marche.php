@@ -18,9 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             message_flash('Le prix doit être entre 1 et 100 000 Octets.', 'danger');
             rediriger('marche.php?onglet=vendre');
         }
-        if (retirer_carte($db, $user_id, $carte_id)) {
-            $req = mysqli_prepare($db, 'INSERT INTO ventes (vendeur_id, carte_id, prix) VALUES (?, ?, ?)');
-            mysqli_stmt_bind_param($req, 'iii', $user_id, $carte_id, $prix);
+        // L'exemplaire mis en vente n'a plus de propriétaire, la vente le garde (avec son numéro)
+        $exemplaire_id = retirer_carte($db, $user_id, $carte_id);
+        if ($exemplaire_id !== false) {
+            $req = mysqli_prepare($db, 'INSERT INTO ventes (vendeur_id, carte_id, prix, exemplaire_id) VALUES (?, ?, ?, ?)');
+            mysqli_stmt_bind_param($req, 'iiii', $user_id, $carte_id, $prix, $exemplaire_id);
             mysqli_stmt_execute($req);
             message_flash('Ta carte est en vente.');
             rediriger('marche.php?onglet=mes_ventes');
@@ -52,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             message_flash('Tu n\'as pas assez d\'Octets.', 'danger');
         } else {
             gagner($db, $vente['vendeur_id'], $vente['prix']);
-            ajouter_carte($db, $user_id, $vente['carte_id']);
+            ajouter_carte($db, $user_id, $vente['carte_id'], (int) $vente['exemplaire_id']);
             $req = mysqli_prepare($db, 'DELETE FROM ventes WHERE id = ?');
             mysqli_stmt_bind_param($req, 'i', $vente_id);
             mysqli_stmt_execute($req);
@@ -75,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_bind_param($req, 'ii', $vente_id, $user_id);
             mysqli_stmt_execute($req);
             if (mysqli_stmt_affected_rows($req) === 1) {
-                ajouter_carte($db, $user_id, $vente['carte_id']);
+                ajouter_carte($db, $user_id, $vente['carte_id'], (int) $vente['exemplaire_id']);
                 message_flash('Vente retirée, la carte est revenue dans ta collection.');
             }
         }

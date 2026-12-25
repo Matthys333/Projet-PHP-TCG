@@ -5,8 +5,8 @@ admin_obligatoire();
 
 $nb_cartes = mysqli_fetch_assoc(mysqli_query($db, 'SELECT COUNT(*) AS nb FROM cartes'))['nb'];
 $nb_categories = mysqli_fetch_assoc(mysqli_query($db, 'SELECT COUNT(*) AS nb FROM categories'))['nb'];
-$nb_users = mysqli_fetch_assoc(mysqli_query($db, 'SELECT COUNT(*) AS nb FROM users'))['nb'];
-$total_octets = mysqli_fetch_assoc(mysqli_query($db, 'SELECT COALESCE(SUM(octets), 0) AS total FROM users'))['total'];
+$nb_users = mysqli_fetch_assoc(mysqli_query($db, "SELECT COUNT(*) AS nb FROM users WHERE role <> 'reserve'"))['nb'];
+$total_octets = mysqli_fetch_assoc(mysqli_query($db, "SELECT COALESCE(SUM(octets), 0) AS total FROM users WHERE role <> 'reserve'"))['total'];
 
 // Les 5 cartes les plus possédées
 $top = mysqli_fetch_all(mysqli_query($db, 'SELECT cartes.nom, SUM(collection.quantite) AS total

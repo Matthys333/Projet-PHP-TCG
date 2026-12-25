@@ -20,7 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_execute($req);
         $ligne = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
 
-        if ($ligne && retirer_carte($db, $user_id, $carte_id)) {
+        $exemplaire_id = $ligne ? retirer_carte($db, $user_id, $carte_id) : false;
+        if ($exemplaire_id !== false) {
+            envoyer_en_reserve($db, $carte_id, $exemplaire_id); // l'exemplaire recyclé part dans la Réserve avec son numéro
             $gain = valeur_recyclage($ligne['rarete']);
             gagner($db, $user_id, $gain);
             message_flash('Doublon recyclé : +' . $gain . ' Octets.');
@@ -36,12 +38,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_execute($req);
         $doublons = mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
 
+        // On garde 1 exemplaire de chaque carte : celui qui a le plus petit numéro.
+        // Les autres partent dans la Réserve avec leur numéro.
         $total = 0;
-        $req_maj = mysqli_prepare($db, 'UPDATE collection SET quantite = 1 WHERE user_id = ? AND carte_id = ?');
         foreach ($doublons as $d) {
-            mysqli_stmt_bind_param($req_maj, 'ii', $user_id, $d['carte_id']);
-            mysqli_stmt_execute($req_maj);
-            $total += valeur_recyclage($d['rarete']) * ($d['quantite'] - 1);
+            for ($i = 1; $i < $d['quantite']; $i++) {
+                $exemplaire_id = retirer_carte($db, $user_id, $d['carte_id']);
+                if ($exemplaire_id !== false) {
+                    envoyer_en_reserve($db, $d['carte_id'], $exemplaire_id);
+                    $total += valeur_recyclage($d['rarete']);
+                }
+            }
         }
         gagner($db, $user_id, $total);
 

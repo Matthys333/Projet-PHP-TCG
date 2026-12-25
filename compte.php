@@ -24,10 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'suppr
     if (!password_verify($mdp, $user['mot_de_passe'])) {
         $erreur = 'Mot de passe incorrect, le compte n\'a pas été supprimé.';
     } else {
-        // La collection est supprimée automatiquement (ON DELETE CASCADE)
-        $req = mysqli_prepare($db, 'DELETE FROM users WHERE id = ?');
-        mysqli_stmt_bind_param($req, 'i', $user['id']);
-        mysqli_stmt_execute($req);
+        // Les cartes du joueur partent dans la Réserve, puis le compte est supprimé
+        supprimer_compte($db, $user['id']);
 
         envoyer_mail($user['email'], 'Compte supprimé', "Bonjour {$user['pseudo']},\n\nVotre compte sur " . NOM_SITE . " a bien été supprimé.\n\nAu revoir !");
 
