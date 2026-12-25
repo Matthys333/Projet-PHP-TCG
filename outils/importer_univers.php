@@ -47,10 +47,16 @@ $echelle_raretes = [
 //   d'une autre œuvre (caméos, narrateur...) sont écartés automatiquement.
 //   Options : 'ordre_nom' => 'asiatique' pour écrire le nom de famille en premier, comme en japonais
 //             et en coréen (Monkey D. Luffy, Cheon Yeo-Un),
-//             'renommer' => ['Nom AniList' => 'Nom sur la carte'] pour corriger un nom.
+//             'renommer' => ['Nom AniList' => 'Nom sur la carte'] pour corriger un nom,
+//             'exclure_oeuvres' => [numéros AniList] pour écarter une œuvre liée qui n'est pas le même univers
+//             (exemple : Fire Force est relié à Soul Eater sur AniList).
 // - source "fandom" : wiki Fandom (https://NOM.fandom.com). On donne la liste des personnages,
 //   du plus important au moins important, avec le titre exact de leur page sur le wiki.
 //   Pour afficher un autre nom sur la carte : 'Titre de la page' => 'Nom sur la carte'.
+//   Si une page n'existe pas ou n'a pas d'image, le personnage suivant de la liste prend sa place
+//   (on peut donc donner plus de 15 personnages, en réserve).
+//   Pour un wiki qui n'a pas une adresse en NOM.fandom.com (wiki en français, autre site),
+//   on donne 'site' à la place de 'wiki' : 'site' => 'leslegendaires.fandom.com/fr'.
 $univers = [
     ['nom' => 'Gravity Falls', 'source' => 'fandom', 'wiki' => 'gravityfalls', 'personnages' => [
         'Bill Cipher', 'Ford Pines', 'Stan Pines', 'Dipper Pines', 'Mabel Pines', 'Soos Ramirez',
@@ -98,6 +104,120 @@ $univers = [
         'Sir Percedal of Sadlygrove' => 'Tristepin Percedal', 'Ruel Stroud', 'Nox', 'Master Goultard' => 'Goultard',
         'Rubilax', 'Grougaloragran', 'Master Joris' => 'Joris', 'Az', 'Phaeris', 'Chibi',
     ]],
+
+    // ----- Univers ajoutés depuis le tableau Univers.ods -----
+    ['nom' => 'Phineas & Ferb', 'source' => 'fandom', 'wiki' => 'phineasandferb', 'personnages' => [
+        'Phineas Flynn', 'Ferb Fletcher', "Perry the Platypus" => "Perry l'ornithorynque", 'Heinz Doofenshmirtz' => 'Dr Doofenshmirtz',
+        'Candace Flynn', 'Isabella Garcia-Shapiro', 'Major Monogram', 'Buford Van Stomm', 'Baljeet Tjinder',
+        'Vanessa Doofenshmirtz', 'Jeremy Johnson', 'Linda Flynn-Fletcher', 'Lawrence Fletcher', 'Carl Karl',
+        'Stacy Hirano', 'Norm', 'Irving Du Bois', 'Suzy Johnson',
+    ]],
+    ['nom' => 'Winx', 'source' => 'fandom', 'wiki' => 'winx', 'personnages' => [
+        'Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Aisha', 'Icy', 'Darcy', 'Stormy', 'Sky', 'Valtor', 'Roxy',
+        'Brandon', 'Daphne', 'Faragonda', 'Riven', 'Helia', 'Timmy', 'Nabu',
+    ]],
+    ['nom' => 'Umamusume', 'source' => 'anilist', 'id' => 98514],
+    ['nom' => "Avatar : Le dernier maître de l'air", 'source' => 'fandom', 'wiki' => 'avatar', 'personnages' => [
+        'Aang', 'Zuko', 'Katara', 'Sokka', 'Toph Beifong', 'Iroh', 'Azula', 'Appa', 'Ozai', 'Momo', 'Suki', 'Ty Lee',
+        'Mai', 'Roku', 'Jet', 'Zhao', 'Kyoshi', 'Bumi (King of Omashu)' => 'Bumi',
+    ]],
+    ['nom' => 'Arrête de me chauffer Nagatoro', 'source' => 'anilist', 'id' => 100664, 'renommer' => [
+        'Hachiouji' => 'Mme Hachiouji', 'Fuuki Iinchou' => 'Présidente du comité de discipline',
+    ]],
+    ['nom' => 'Hellsing', 'source' => 'anilist', 'id' => 30267, 'renommer' => [
+        'Integra Fairbrook Wingates Hellsing' => 'Integra Hellsing', 'Taii' => 'Le Capitaine', 'The Major' => 'Le Major',
+    ]],
+    ['nom' => 'Avatar (film)', 'source' => 'fandom', 'wiki' => 'james-camerons-avatar', 'personnages' => [
+        'Jake Sully', 'Neytiri', 'Miles Quaritch', 'Kiri', 'Grace Augustine', 'Neteyam', "Lo'ak", 'Spider',
+        'Tuktirey', 'Tonowari', 'Ronal', "Tsu'tey", "Mo'at", 'Eytukan', 'Payakan', 'Norm Spellman', 'Trudy Chacón',
+    ]],
+    ['nom' => 'Centuria', 'source' => 'anilist', 'id' => 176740],
+    ['nom' => 'Black Clover', 'source' => 'anilist', 'id' => 86123],
+    ['nom' => 'Dan Da Dan', 'source' => 'anilist', 'id' => 132029],
+    ['nom' => 'Call The Night', 'source' => 'anilist', 'id' => 111233],
+    ['nom' => 'Les Légendaires', 'source' => 'fandom', 'site' => 'leslegendaires.fandom.com/fr', 'personnages' => [
+        'Danaël', 'Jadina', 'Gryf', 'Shimy', 'Razzia', 'Darkhell', 'Ténébris', 'Halan', 'Abyss', 'Kalandre',
+        'Artémus', 'Élysio', 'Anathos', 'Toopie', 'Kalisto Vangelis' => 'Vangelis',
+    ]],
+    // Fire Force est relié à Soul Eater (même auteur, même monde) : on écarte les personnages de Soul Eater
+    ['nom' => 'Fire Force', 'source' => 'anilist', 'id' => 86310, 'exclure_oeuvres' => [30908, 3588, 53661, 20547]],
+    ['nom' => 'Attack On Titans', 'source' => 'anilist', 'id' => 53390, 'renommer' => ['Zeke' => 'Zeke Yeager']],
+    ['nom' => 'Saint Seiya', 'source' => 'anilist', 'id' => 1254],
+    // Dragon Ball : les noms connus en France
+    ['nom' => 'Dragon Ball', 'source' => 'anilist', 'id' => 30042, 'renommer' => [
+        'Gokuu Son' => 'Son Goku', 'Gohan Son' => 'Son Gohan', 'Goten Son' => 'Son Goten', 'Freeza' => 'Freezer',
+        'Jinzouningen 18-gou' => 'C-18', 'Kuririn' => 'Krilin', 'Muten Roushi' => 'Tortue Géniale', 'Majin Boo' => 'Boo',
+    ]],
+    ['nom' => 'Hunter X Hunter', 'source' => 'anilist', 'id' => 30026],
+    // JoJo : sur AniList chaque partie est une œuvre à part, le wiki permet de mélanger toutes les parties
+    ["nom" => "JoJo's Bizarre Adventure", 'source' => 'fandom', 'wiki' => 'jojo', 'personnages' => [
+        'Jotaro Kujo', 'Dio Brando', 'Giorno Giovanna', 'Joseph Joestar', 'Josuke Higashikata', 'Jonathan Joestar',
+        'Yoshikage Kira', 'Bruno Bucciarati', 'Jolyne Cujoh', 'Rohan Kishibe', 'Caesar Anthonio Zeppeli', 'Diavolo',
+        'Enrico Pucci', 'Guido Mista', 'Johnny Joestar', 'Jean Pierre Polnareff', 'Noriaki Kakyoin', 'Gyro Zeppeli',
+    ]],
+    ['nom' => 'Marvel', 'source' => 'fandom', 'wiki' => 'marvelcinematicuniverse', 'personnages' => [
+        'Iron Man', 'Spider-Man', 'Thanos', 'Captain America', 'Thor', 'Loki', 'Hulk', 'Black Widow', 'Doctor Strange',
+        'Deadpool', 'Black Panther', 'Scarlet Witch', 'Wolverine', 'Star-Lord', 'Groot', 'Rocket Raccoon',
+        'Captain Marvel', 'Hawkeye', 'Ant-Man',
+    ]],
+    // Kaeloo est une série française : on prend le wiki en français
+    ['nom' => 'Kaeloo', 'source' => 'fandom', 'site' => 'kaeloo.fandom.com/fr', 'personnages' => [
+        'Kaeloo', 'Mr Chat', 'Coin-Coin', 'Moignon', 'Pretty', 'Eugly', 'Olaf', 'Ursula',
+    ]],
+    ['nom' => 'Transformers', 'source' => 'fandom', 'wiki' => 'transformers', 'personnages' => [
+        'Optimus Prime (G1)' => 'Optimus Prime', 'Megatron (G1)' => 'Megatron', 'Bumblebee (G1)' => 'Bumblebee',
+        'Starscream (G1)' => 'Starscream', 'Unicron', 'Soundwave (G1)' => 'Soundwave', 'Grimlock (G1)' => 'Grimlock',
+        'Shockwave (G1)' => 'Shockwave', 'Galvatron (G1)' => 'Galvatron', 'Jazz (G1)' => 'Jazz',
+        'Ultra Magnus (G1)' => 'Ultra Magnus', 'Hot Rod (G1)' => 'Hot Rod', 'Ratchet (G1)' => 'Ratchet',
+        'Ironhide (G1)' => 'Ironhide', 'Arcee (G1)' => 'Arcee', 'Wheeljack (G1)' => 'Wheeljack',
+    ]],
+    ['nom' => 'Slugterra', 'source' => 'fandom', 'wiki' => 'slugterra', 'personnages' => [
+        'Eli Shane', 'Burpy', 'Dr. Blakk', 'Trixie Sting' => 'Trixie', 'Kord Zane', 'Pronto', 'Will Shane', 'Twist',
+        'Junjie', 'Joules', 'Mario Bravado', 'Goon Doc',
+    ]],
+    ['nom' => 'Crash Bandicoot', 'source' => 'fandom', 'wiki' => 'crashbandicoot', 'personnages' => [
+        'Crash Bandicoot', 'Neo Cortex', 'Coco Bandicoot', 'Aku Aku', 'Uka Uka', 'N. Tropy', 'Dingodile',
+        'Tiny Tiger', 'N. Gin', 'Crunch Bandicoot', 'Nina Cortex', 'Tawna Bandicoot', 'Ripper Roo', 'Koala Kong',
+        'Pinstripe Potoroo', 'Papu Papu', 'N. Brio', 'Fake Crash',
+    ]],
+    ['nom' => 'Zelda', 'source' => 'fandom', 'wiki' => 'zelda', 'personnages' => [
+        'Link', 'Princess Zelda' => 'Zelda', 'Ganondorf', 'Midna', 'Ganon', 'Sheik', 'Impa', 'Skull Kid', 'Navi',
+        'Mipha', 'Urbosa', 'Revali', 'Daruk', 'Ghirahim', 'Fi', 'Zant', 'Tingle', 'Groose', 'Ravio',
+    ]],
+    ['nom' => 'Devil May Cry', 'source' => 'fandom', 'wiki' => 'devilmaycry', 'personnages' => [
+        'Dante', 'Vergil', 'Nero', 'Sparda', 'Lady', 'Trish', 'V', 'Mundus', 'Nico', 'Urizen', 'Arkham', 'Eva',
+        'Kyrie', 'Lucia', 'Credo', 'Agnus', 'Sanctus', 'Griffon',
+    ]],
+    ['nom' => 'Fairy Tail', 'source' => 'anilist', 'id' => 6702],
+    ['nom' => 'Sekiro', 'source' => 'fandom', 'wiki' => 'sekiro-shadows-die-twice', 'personnages' => [
+        'Wolf', 'Isshin Ashina', 'Genichiro Ashina', 'Owl (Father)' => 'Owl', 'Lady Butterfly', 'Kuro, The Divine Heir' => 'Kuro',
+        'Emma', 'Sculptor', 'Guardian Ape', 'Divine Dragon', 'Corrupted Monk', 'Gyoubu Masataka Oniwa' => 'Gyoubu Oniwa',
+        'Hanbei the Undying', 'Divine Child of Rejuvenation' => 'Divine Child',
+    ]],
+    ['nom' => 'Beyblade Metal Fusion', 'source' => 'anilist', 'id' => 5962, 'renommer' => [
+        'Ryuuga' => 'Ryuga', 'Ginga Hagane' => 'Gingka Hagane', 'Kyouya Tategami' => 'Kyoya Tategami',
+        'Tsubasa Ootori' => 'Tsubasa Otori', 'Yuu Tendou' => 'Yu Tendo',
+    ]],
+    ["nom" => "Bob l'éponge", 'source' => 'fandom', 'wiki' => 'spongebob', 'personnages' => [
+        "SpongeBob SquarePants (character)" => "Bob l'éponge", 'Patrick Star' => 'Patrick Étoile',
+        'Squidward Tentacles' => 'Carlo Tentacule', 'Eugene H. Krabs' => 'M. Krabs', 'Sandy Cheeks' => 'Sandy Écureuil',
+        'Sheldon J. Plankton' => 'Plankton', 'Gary the Snail' => 'Gary', 'Karen Plankton' => 'Karen', 'Mrs. Puff' => 'Mme Puff',
+        'Pearl Krabs' => 'Perle Krabs', 'Mermaid Man', 'Barnacle Boy', 'Flying Dutchman' => 'Le Hollandais volant',
+        'Larry the Lobster' => 'Larry le homard', 'King Neptune' => 'Le Roi Neptune', 'Squilliam Fancyson', 'Bubble Bass',
+    ]],
+    ['nom' => 'League Of Legends', 'source' => 'fandom', 'wiki' => 'leagueoflegends', 'personnages' => [
+        'Ahri', 'Jinx', 'Yasuo', 'Lux', 'Teemo', 'Thresh', 'Lee Sin', 'Ezreal', 'Vi', 'Zed', 'Ekko', 'Caitlyn',
+        'Viego', "Kai'Sa", 'Darius', 'Garen', 'Katarina', 'Aatrox', 'Yone',
+    ]],
+    // Deadlock (le jeu de Valve) : le wiki Fandom du jeu
+    ['nom' => 'Deadlock', 'source' => 'fandom', 'wiki' => 'playdeadlock', 'personnages' => [
+        'Haze', 'Lady Geist', 'Abrams', 'Seven', 'Infernus', 'Paradox', 'Lash', 'Dynamo', 'Grey Talon', 'McGinnis',
+        'Viscous', 'Yamato', 'Shiv', 'Ivy',
+    ]],
+    ['nom' => 'Dr Stone', 'source' => 'anilist', 'id' => 98416],
+    ['nom' => 'Soul Eater', 'source' => 'anilist', 'id' => 30908],
+    ['nom' => 'Naruto', 'source' => 'anilist', 'id' => 30011, 'renommer' => ['Guy Might' => 'Might Guy']],
+    ['nom' => 'Promised Neverland', 'source' => 'anilist', 'id' => 87423, 'renommer' => ['Ojisan' => 'Yugo']],
 ];
 
 // ---------------------------------------------------------------------------
@@ -144,7 +264,7 @@ function telecharger($adresse, $contenu_json = null)
 }
 
 // Personnages d'une œuvre AniList, du plus populaire au moins populaire
-function personnages_anilist($id, $nombre, $ordre_nom = '', $renommer = [])
+function personnages_anilist($id, $nombre, $ordre_nom = '', $renommer = [], $exclure_oeuvres = [])
 {
     // On demande plus de personnages que nécessaire, car certains seront écartés.
     // "relations" : les œuvres liées (anime, suites, films...) et leurs propres œuvres liées,
@@ -181,6 +301,9 @@ function personnages_anilist($id, $nombre, $ordre_nom = '', $renommer = [])
             $univers[] = $liee2['id'];
         }
     }
+
+    // On retire les œuvres liées qui ne font pas partie de l'univers
+    $univers = array_values(array_diff($univers, $exclure_oeuvres));
 
     $roles = ['MAIN' => 'Personnage principal', 'SUPPORTING' => 'Personnage secondaire', 'BACKGROUND' => 'Personnage'];
     $personnages = [];
@@ -220,7 +343,7 @@ function personnages_anilist($id, $nombre, $ordre_nom = '', $renommer = [])
 }
 
 // Personnages d'un wiki Fandom, dans l'ordre de la liste donnée
-function personnages_fandom($wiki, $liste)
+function personnages_fandom($site, $liste, $nombre)
 {
     // On sépare les titres des pages et les noms à afficher
     $noms = [];
@@ -232,7 +355,7 @@ function personnages_fandom($wiki, $liste)
         }
     }
 
-    $adresse = 'https://' . $wiki . '.fandom.com/api.php?action=query&format=json&redirects=1'
+    $adresse = 'https://' . $site . '/api.php?action=query&format=json&redirects=1'
         . '&prop=pageimages&piprop=thumbnail&pithumbsize=600&titles=' . urlencode(implode('|', array_keys($noms)));
     $donnees = json_decode((string) telecharger($adresse), true);
     if (!isset($donnees['query']['pages'])) {
@@ -260,10 +383,10 @@ function personnages_fandom($wiki, $liste)
         }
     }
 
-    // On garde l'ordre de la liste (= ordre de rareté)
+    // On garde l'ordre de la liste (= ordre de rareté), et les $nombre premiers trouvés
     $personnages = [];
     foreach ($noms as $titre => $nom) {
-        if (isset($images[$titre])) {
+        if (isset($images[$titre]) && count($personnages) < $nombre) {
             $personnages[] = ['nom' => $nom, 'image' => $images[$titre], 'role' => 'Personnage'];
         }
     }
@@ -312,9 +435,11 @@ foreach ($univers as $u) {
 
     if ($u['source'] === 'anilist') {
         $personnages = personnages_anilist($u['id'], $nb_cartes_par_univers,
-            $u['ordre_nom'] ?? '', $u['renommer'] ?? []);
+            $u['ordre_nom'] ?? '', $u['renommer'] ?? [], $u['exclure_oeuvres'] ?? []);
     } else {
-        $personnages = personnages_fandom($u['wiki'], array_slice($u['personnages'], 0, $nb_cartes_par_univers, true));
+        // Adresse du wiki : 'site' si elle est donnée, sinon NOM.fandom.com
+        $site = isset($u['site']) ? $u['site'] : $u['wiki'] . '.fandom.com';
+        $personnages = personnages_fandom($site, $u['personnages'], $nb_cartes_par_univers);
     }
     if (count($personnages) === 0) {
         echo "    ! aucun personnage récupéré (problème de connexion ou mauvais réglage)\n";
