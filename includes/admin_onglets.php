@@ -5,6 +5,7 @@ $onglets_admin = [
     'cartes.php' => 'Cartes',
     'categories.php' => 'Catégories',
     'utilisateurs.php' => 'Utilisateurs',
+    'cartes_joueurs.php' => 'Cartes des joueurs',
     'argent.php' => 'Argent',
 ];
 $page_actuelle = basename($_SERVER['PHP_SELF']);

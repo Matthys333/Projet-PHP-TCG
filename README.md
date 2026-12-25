@@ -21,7 +21,7 @@ Jeu de cartes à collectionner de la promo L2 Informatique (Université de Guyan
 - **Relations many-to-many** :
   - `carte_categorie` : une carte a plusieurs catégories, une catégorie contient plusieurs cartes
   - `collection` : un joueur possède plusieurs cartes, une carte est possédée par plusieurs joueurs
-- **Administration** (`admin/`, réservée aux utilisateurs avec le rôle `admin`) : CRUD des cartes, des catégories et des utilisateurs, et gestion de l'argent (Octets) de tous les participants, admins compris
+- **Administration** (`admin/`, réservée aux utilisateurs avec le rôle `admin`) : CRUD des cartes, des catégories et des utilisateurs, gestion de l'argent (Octets) et des cartes de tous les participants, admins compris (ajouter, transférer d'un compte à un autre, retirer)
 - **Mail automatique via SMTP** à l'inscription et à la suppression du compte (`includes/mail.php`, écrit à la main avec `fsockopen`)
 
 ## Arborescence
@@ -35,7 +35,7 @@ inscription.php / connexion.php / deconnexion.php / compte.php
 catalogue.php / boutique.php / collection.php / marche.php / echanges.php / classement.php
 favoris.php / theme.php
 includes/            db.php, fonctions.php, mail.php, header.php, footer.php, cartes_obtenues.php
-admin/               index.php, cartes.php, carte_form.php, categories.php, utilisateurs.php, argent.php
+admin/               index.php, cartes.php, carte_form.php, categories.php, utilisateurs.php, argent.php, cartes_joueurs.php
 css/style.css
 images/cartes/       images des cartes
 data/cartes.json     cartes importées par install.php
